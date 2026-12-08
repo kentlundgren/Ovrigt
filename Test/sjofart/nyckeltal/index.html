@@ -1,7 +1,17 @@
 <!DOCTYPE html>
-<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Räkna själv: nyckeltal för sjöfarten 2025</title>
-<!-- UPPDATERING 2026-12-08: version 1.2, delningsbild -->
-<meta name="description" content="Räkna själv: avgift och gods per anlöp och rörelsemarginal, ur Sjöfartsverkets årsredovisning 2025."><meta property="og:type" content="website"><meta property="og:title" content="Vad kostar ett anlöp?"><meta property="og:description" content="Räkna själv: avgift och gods per anlöp och rörelsemarginal, ur Sjöfartsverkets årsredovisning 2025."><meta property="og:url" content="https://kentlundgren.github.io/Ovrigt/Test/sjofart/nyckeltal/"><meta property="og:image" content="https://kentlundgren.github.io/Ovrigt/Test/sjofart/nyckeltal/delningsbild.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<html lang="sv"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Räkna själv: nyckeltal för sjöfarten 2025</title>
+<!-- UPPDATERING 2026-12-09: version 1.3, radbrytningar i koden -->
+<meta name="description" content="Räkna själv: avgift och gods per anlöp och rörelsemarginal, ur Sjöfartsverkets årsredovisning 2025.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vad kostar ett anlöp?">
+<meta property="og:description" content="Räkna själv: avgift och gods per anlöp och rörelsemarginal, ur Sjöfartsverkets årsredovisning 2025.">
+<meta property="og:url" content="https://kentlundgren.github.io/Ovrigt/Test/sjofart/nyckeltal/">
+<meta property="og:image" content="https://kentlundgren.github.io/Ovrigt/Test/sjofart/nyckeltal/delningsbild.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <style>body{font:16px/1.55 system-ui,"Segoe UI",sans-serif;color:#14212e;max-width:900px;margin:0 auto;padding:24px 16px 70px}
 h1{font-size:1.7rem}h2{font-size:1.15rem;margin-top:32px}h2 a{color:inherit;text-decoration:none}
 .rull{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:700px;table-layout:fixed;font-size:.9rem}
@@ -19,12 +29,86 @@ small,footer,.kalla{color:#52606d;font-size:.82rem}small{display:block}
 <p>Vad betalar ett lastfartyg för ett anlöp, hur mycket gods har det med sig och hur räknas rörelsemarginalen? Ändra ett gult eller grått fält så räknas de gröna om.</p>
 <p class="nyckel"><span class="in">indata</span><span class="ant">antaget</span><span class="ut">utdata</span></p>
 <p class="not">Rörelsemarginalen kan räknas på två sätt. Rörelseresultatet delat med intäkterna ger 3,3 procent. Målet på 12 procent gäller marginalen <b>före avskrivningar</b>, utan investeringsbidragen från Trafikverket, och som snitt över en konjunkturcykel. Den var 11,4 procent 2025 och 8,2 procent i snitt över tio år.</p>
-<section id="indata_tabell1"><h2><a href="#indata_tabell1">Tabell 1. Indata 2025</a></h2><div class="rull"><table><colgroup><col><col><col><col><col></colgroup><tr><th>Värde</th><th>Enhet</th><th>Nyckeltal</th><th>Mål</th><th>Kommentar</th></tr><tr><td class="v in"><input id="sj" inputmode="decimal" value="2269" aria-label="Sjöfartsavgifter (farledsavgifter och lotsavgifter)"></td><td>mnkr</td><td>Sjöfartsavgifter (farledsavgifter och lotsavgifter)</td><td></td><td><a href="https://sjofartsverket.se/globalassets/sjov-ar-2025.pdf#page=76">s. 76</a></td></tr><tr><td class="v in"><input id="ff" inputmode="decimal" value="598" aria-label="Farledsavgift på fartyget, lastfartyg"></td><td>mnkr</td><td>Farledsavgift på fartyget, lastfartyg</td><td></td><td>Not 1, <a href="https://sjofartsverket.se/globalassets/sjov-ar-2025.pdf#page=92">s. 92</a></td></tr><tr><td class="v in"><input id="fg" inputmode="decimal" value="329" aria-label="Farledsavgift på godset, lastfartyg"></td><td>mnkr</td><td>Farledsavgift på godset, lastfartyg</td><td></td><td>Not 1, <a href="https://sjofartsverket.se/globalassets/sjov-ar-2025.pdf#page=92">s. 92</a></td></tr><tr><td class="v in"><input id="lo" inputmode="decimal" value="848" aria-label="Lotsavgifter, alla fartyg"></td><td>mnkr</td><td>Lotsavgifter, alla fartyg</td><td></td><td><a href="https://sjofartsverket.se/globalassets/sjov-ar-2025.pdf#page=75">s. 75</a></td></tr><tr><td class="v in"><input id="be" inputmode="decimal" value="28888" aria-label="Lotsbeställningar"></td><td>stycken</td><td>Lotsbeställningar</td><td></td><td><a href="https://sjofartsverket.se/globalassets/sjov-ar-2025.pdf#page=36">s. 36</a></td></tr><tr><td class="v in"><input id="deb" inputmode="decimal" value="14873" aria-label="Debiterade anlöp, lastfartyg"></td><td>stycken</td><td>Debiterade anlöp, lastfartyg</td><td></td><td><a href="https://sjofartsverket.se/globalassets/sjov-ar-2025.pdf#page=34">s. 34</a></td></tr><tr><td class="v in"><input id="dek" inputmode="decimal" value="20590" aria-label="Deklarerade anlöp, lastfartyg"></td><td>stycken</td><td>Deklarerade anlöp, lastfartyg</td><td></td><td><a href="https://sjofartsverket.se/globalassets/sjov-ar-2025.pdf#page=34">s. 34</a></td></tr><tr><td class="v in"><input id="gods" inputmode="decimal" value="114787413" aria-label="Gods på lastfartyg"></td><td>ton</td><td>Gods på lastfartyg</td><td></td><td><a href="https://sjofartsverket.se/globalassets/sjov-ar-2025.pdf#page=35">s. 35</a></td></tr><tr><td class="v in"><input id="int" inputmode="decimal" value="3235" aria-label="Rörelseintäkter"></td><td>mnkr</td><td>Rörelseintäkter</td><td></td><td><a href="https://sjofartsverket.se/globalassets/sjov-ar-2025.pdf#page=86">s. 86</a></td></tr><tr><td class="v in"><input id="kost" inputmode="decimal" value="3127" aria-label="Rörelsekostnader"></td><td>mnkr</td><td>Rörelsekostnader</td><td></td><td>Inklusive avskrivningar, <a href="https://sjofartsverket.se/globalassets/sjov-ar-2025.pdf#page=86">s. 86</a></td></tr><tr><td class="v in"><input id="avs" inputmode="decimal" value="259" aria-label="Av- och nedskrivningar"></td><td>mnkr</td><td>Av- och nedskrivningar</td><td></td><td><a href="https://sjofartsverket.se/globalassets/sjov-ar-2025.pdf#page=86">s. 86</a></td></tr><tr><td class="v in"><input id="trv" inputmode="decimal" value="14" aria-label="Bidrag från Trafikverket för investeringar"></td><td>mnkr</td><td>Bidrag från Trafikverket för investeringar</td><td></td><td>Räknas bort i det justerade måttet, <a href="https://sjofartsverket.se/globalassets/sjov-ar-2025.pdf#page=87">s. 87</a></td></tr><tr><td class="v in"><input id="ek" inputmode="decimal" value="1233" aria-label="Eget kapital"></td><td>mnkr</td><td>Eget kapital</td><td>minst 500</td><td>Målet gäller över en konjunkturcykel, <a href="https://sjofartsverket.se/globalassets/sjov-ar-2025.pdf#page=86">s. 86</a></td></tr><tr><td class="v in"><input id="cyk" inputmode="decimal" value="8,18" aria-label="Justerad rörelsemarginal, snitt tio år"></td><td>procent</td><td>Justerad rörelsemarginal, snitt tio år</td><td>12</td><td>Det här värdet ska jämföras med målet, <a href="https://sjofartsverket.se/globalassets/sjov-ar-2025.pdf#page=87">s. 87</a></td></tr></table></div></section><section id="antaget_tabell2"><h2><a href="#antaget_tabell2">Tabell 2. Antaget</a></h2><div class="rull"><table><colgroup><col><col><col><col><col></colgroup><tr><th>Värde</th><th>Enhet</th><th>Nyckeltal</th><th>Mål</th><th>Kommentar</th></tr><tr><td class="v ant"><input id="n" inputmode="decimal" value="2" aria-label="Lotsningar per anlöp (in och ut)"></td><td>stycken</td><td>Lotsningar per anlöp (in och ut)</td><td></td><td>Sätt 0 för ett fartyg utan lots</td></tr><tr><td class="v ant"><input id="a70" inputmode="decimal" value="70" aria-label="Andel av sjöfartsavgifterna från lastfartyg"></td><td>procent</td><td>Andel av sjöfartsavgifterna från lastfartyg</td><td></td><td>Mitt första antagande. 70 procent är egentligen sjöfartsavgifternas andel av alla intäkter.</td></tr></table></div></section><section id="utdata_tabell3"><h2><a href="#utdata_tabell3">Tabell 3. Kostnad per anlöp, lastfartyg</a></h2><div class="rull"><table><colgroup><col><col><col><col><col></colgroup><tr><th>Värde</th><th>Enhet</th><th>Nyckeltal</th><th>Mål</th><th>Kommentar</th></tr><tr><td class="v ut" id="u0"></td><td>kr</td><td>Farledsavgift per debiterat anlöp<small>(fartyg + gods) / debiterade anlöp</small></td><td></td><td></td></tr><tr><td class="v ut" id="u1"></td><td>kr</td><td>Lotsavgift per lotsbeställning<small>lotsavgifter / beställningar</small></td><td></td><td>Snitt för alla fartyg</td></tr><tr><td class="v ut" id="u2"></td><td>kr</td><td>Avgifter per anlöp med lots<small>farledsavgift + antal lotsningar × lotsavgift</small></td><td></td><td>Hamnens egna avgifter ingår inte</td></tr><tr><td class="v ut" id="u3"></td><td>kr</td><td>Sjöfartsavgift per anlöp enligt 70-procentsantagandet<small>andel × sjöfartsavgifter / debiterade anlöp</small></td><td></td><td>För jämförelse</td></tr><tr><td class="v ut" id="u4"></td><td>procent</td><td>Farledsavgift från lastfartyg, andel av sjöfartsavgifterna<small>(fartyg + gods) / sjöfartsavgifter</small></td><td></td><td>Lotsavgifterna är inte fördelade på fartygstyp</td></tr></table></div></section><section id="utdata_tabell4"><h2><a href="#utdata_tabell4">Tabell 4. Last per anlöp, lastfartyg</a></h2><div class="rull"><table><colgroup><col><col><col><col><col></colgroup><tr><th>Värde</th><th>Enhet</th><th>Nyckeltal</th><th>Mål</th><th>Kommentar</th></tr><tr><td class="v ut" id="u5"></td><td>ton</td><td>Gods per debiterat anlöp<small>gods / debiterade anlöp</small></td><td></td><td>Lastad och lossad mängd, inte fartygets storlek</td></tr><tr><td class="v ut" id="u6"></td><td>ton</td><td>Gods per deklarerat anlöp<small>gods / deklarerade anlöp</small></td><td></td><td></td></tr><tr><td class="v ut" id="u7"></td><td>procent</td><td>Debiterade anlöp, andel av deklarerade<small>debiterade / deklarerade</small></td><td></td><td>Andelen gäller anlöp, inte ton</td></tr><tr><td class="v ut" id="u8"></td><td>kr</td><td>Farledsavgift på gods och fartyg per ton<small>(fartyg + gods) / ton</small></td><td></td><td></td></tr></table></div></section><section id="utdata_tabell5"><h2><a href="#utdata_tabell5">Tabell 5. Resultat och rörelsemarginal</a></h2><div class="rull"><table><colgroup><col><col><col><col><col></colgroup><tr><th>Värde</th><th>Enhet</th><th>Nyckeltal</th><th>Mål</th><th>Kommentar</th></tr><tr><td class="v ut" id="u9"></td><td>mnkr</td><td>Rörelseresultat<small>intäkter − kostnader</small></td><td></td><td>Årsredovisningen visar 109 på grund av avrundning</td></tr><tr><td class="v ut" id="u10"></td><td>procent</td><td>Rörelsemarginal efter avskrivningar<small>resultat / intäkter</small></td><td></td><td>Rätt räknat, men inte det mått målet gäller</td></tr><tr><td class="v ut" id="u11"></td><td>procent</td><td>Justerad rörelsemarginal 2025<small>(resultat + avskrivningar) / (intäkter − bidrag från Trafikverket)</small></td><td></td><td>Årsredovisningens definition (not 37)</td></tr></table></div></section>
+<section id="indata_tabell1">
+<h2><a href="#indata_tabell1">Tabell 1. Indata 2025</a></h2>
+<div class="rull">
+<table><colgroup><col><col><col><col><col></colgroup>
+<tr><th>Värde</th><th>Enhet</th><th>Nyckeltal</th><th>Mål</th><th>Kommentar</th></tr>
+<tr><td class="v in"><input id="sj" inputmode="decimal" value="2269" aria-label="Sjöfartsavgifter (farledsavgifter och lotsavgifter)"></td><td>mnkr</td><td>Sjöfartsavgifter (farledsavgifter och lotsavgifter)</td><td></td><td><a href="https://sjofartsverket.se/globalassets/sjov-ar-2025.pdf#page=76">s. 76</a></td></tr>
+<tr><td class="v in"><input id="ff" inputmode="decimal" value="598" aria-label="Farledsavgift på fartyget, lastfartyg"></td><td>mnkr</td><td>Farledsavgift på fartyget, lastfartyg</td><td></td><td>Not 1, <a href="https://sjofartsverket.se/globalassets/sjov-ar-2025.pdf#page=92">s. 92</a></td></tr>
+<tr><td class="v in"><input id="fg" inputmode="decimal" value="329" aria-label="Farledsavgift på godset, lastfartyg"></td><td>mnkr</td><td>Farledsavgift på godset, lastfartyg</td><td></td><td>Not 1, <a href="https://sjofartsverket.se/globalassets/sjov-ar-2025.pdf#page=92">s. 92</a></td></tr>
+<tr><td class="v in"><input id="lo" inputmode="decimal" value="848" aria-label="Lotsavgifter, alla fartyg"></td><td>mnkr</td><td>Lotsavgifter, alla fartyg</td><td></td><td><a href="https://sjofartsverket.se/globalassets/sjov-ar-2025.pdf#page=75">s. 75</a></td></tr>
+<tr><td class="v in"><input id="be" inputmode="decimal" value="28888" aria-label="Lotsbeställningar"></td><td>stycken</td><td>Lotsbeställningar</td><td></td><td><a href="https://sjofartsverket.se/globalassets/sjov-ar-2025.pdf#page=36">s. 36</a></td></tr>
+<tr><td class="v in"><input id="deb" inputmode="decimal" value="14873" aria-label="Debiterade anlöp, lastfartyg"></td><td>stycken</td><td>Debiterade anlöp, lastfartyg</td><td></td><td><a href="https://sjofartsverket.se/globalassets/sjov-ar-2025.pdf#page=34">s. 34</a></td></tr>
+<tr><td class="v in"><input id="dek" inputmode="decimal" value="20590" aria-label="Deklarerade anlöp, lastfartyg"></td><td>stycken</td><td>Deklarerade anlöp, lastfartyg</td><td></td><td><a href="https://sjofartsverket.se/globalassets/sjov-ar-2025.pdf#page=34">s. 34</a></td></tr>
+<tr><td class="v in"><input id="gods" inputmode="decimal" value="114787413" aria-label="Gods på lastfartyg"></td><td>ton</td><td>Gods på lastfartyg</td><td></td><td><a href="https://sjofartsverket.se/globalassets/sjov-ar-2025.pdf#page=35">s. 35</a></td></tr>
+<tr><td class="v in"><input id="int" inputmode="decimal" value="3235" aria-label="Rörelseintäkter"></td><td>mnkr</td><td>Rörelseintäkter</td><td></td><td><a href="https://sjofartsverket.se/globalassets/sjov-ar-2025.pdf#page=86">s. 86</a></td></tr>
+<tr><td class="v in"><input id="kost" inputmode="decimal" value="3127" aria-label="Rörelsekostnader"></td><td>mnkr</td><td>Rörelsekostnader</td><td></td><td>Inklusive avskrivningar, <a href="https://sjofartsverket.se/globalassets/sjov-ar-2025.pdf#page=86">s. 86</a></td></tr>
+<tr><td class="v in"><input id="avs" inputmode="decimal" value="259" aria-label="Av- och nedskrivningar"></td><td>mnkr</td><td>Av- och nedskrivningar</td><td></td><td><a href="https://sjofartsverket.se/globalassets/sjov-ar-2025.pdf#page=86">s. 86</a></td></tr>
+<tr><td class="v in"><input id="trv" inputmode="decimal" value="14" aria-label="Bidrag från Trafikverket för investeringar"></td><td>mnkr</td><td>Bidrag från Trafikverket för investeringar</td><td></td><td>Räknas bort i det justerade måttet, <a href="https://sjofartsverket.se/globalassets/sjov-ar-2025.pdf#page=87">s. 87</a></td></tr>
+<tr><td class="v in"><input id="ek" inputmode="decimal" value="1233" aria-label="Eget kapital"></td><td>mnkr</td><td>Eget kapital</td><td>minst 500</td><td>Målet gäller över en konjunkturcykel, <a href="https://sjofartsverket.se/globalassets/sjov-ar-2025.pdf#page=86">s. 86</a></td></tr>
+<tr><td class="v in"><input id="cyk" inputmode="decimal" value="8,18" aria-label="Justerad rörelsemarginal, snitt tio år"></td><td>procent</td><td>Justerad rörelsemarginal, snitt tio år</td><td>12</td><td>Det här värdet ska jämföras med målet, <a href="https://sjofartsverket.se/globalassets/sjov-ar-2025.pdf#page=87">s. 87</a></td></tr>
+</table>
+</div>
+</section>
+<section id="antaget_tabell2">
+<h2><a href="#antaget_tabell2">Tabell 2. Antaget</a></h2>
+<div class="rull">
+<table><colgroup><col><col><col><col><col></colgroup>
+<tr><th>Värde</th><th>Enhet</th><th>Nyckeltal</th><th>Mål</th><th>Kommentar</th></tr>
+<tr><td class="v ant"><input id="n" inputmode="decimal" value="2" aria-label="Lotsningar per anlöp (in och ut)"></td><td>stycken</td><td>Lotsningar per anlöp (in och ut)</td><td></td><td>Sätt 0 för ett fartyg utan lots</td></tr>
+<tr><td class="v ant"><input id="a70" inputmode="decimal" value="70" aria-label="Andel av sjöfartsavgifterna från lastfartyg"></td><td>procent</td><td>Andel av sjöfartsavgifterna från lastfartyg</td><td></td><td>Mitt första antagande. 70 procent är egentligen sjöfartsavgifternas andel av alla intäkter.</td></tr>
+</table>
+</div>
+</section>
+<section id="utdata_tabell3">
+<h2><a href="#utdata_tabell3">Tabell 3. Kostnad per anlöp, lastfartyg</a></h2>
+<div class="rull">
+<table><colgroup><col><col><col><col><col></colgroup>
+<tr><th>Värde</th><th>Enhet</th><th>Nyckeltal</th><th>Mål</th><th>Kommentar</th></tr>
+<tr><td class="v ut" id="u0"></td><td>kr</td><td>Farledsavgift per debiterat anlöp<small>(fartyg + gods) / debiterade anlöp</small></td><td></td><td></td></tr>
+<tr><td class="v ut" id="u1"></td><td>kr</td><td>Lotsavgift per lotsbeställning<small>lotsavgifter / beställningar</small></td><td></td><td>Snitt för alla fartyg</td></tr>
+<tr><td class="v ut" id="u2"></td><td>kr</td><td>Avgifter per anlöp med lots<small>farledsavgift + antal lotsningar × lotsavgift</small></td><td></td><td>Hamnens egna avgifter ingår inte</td></tr>
+<tr><td class="v ut" id="u3"></td><td>kr</td><td>Sjöfartsavgift per anlöp enligt 70-procentsantagandet<small>andel × sjöfartsavgifter / debiterade anlöp</small></td><td></td><td>För jämförelse</td></tr>
+<tr><td class="v ut" id="u4"></td><td>procent</td><td>Farledsavgift från lastfartyg, andel av sjöfartsavgifterna<small>(fartyg + gods) / sjöfartsavgifter</small></td><td></td><td>Lotsavgifterna är inte fördelade på fartygstyp</td></tr>
+</table>
+</div>
+</section>
+<section id="utdata_tabell4">
+<h2><a href="#utdata_tabell4">Tabell 4. Last per anlöp, lastfartyg</a></h2>
+<div class="rull">
+<table><colgroup><col><col><col><col><col></colgroup>
+<tr><th>Värde</th><th>Enhet</th><th>Nyckeltal</th><th>Mål</th><th>Kommentar</th></tr>
+<tr><td class="v ut" id="u5"></td><td>ton</td><td>Gods per debiterat anlöp<small>gods / debiterade anlöp</small></td><td></td><td>Lastad och lossad mängd, inte fartygets storlek</td></tr>
+<tr><td class="v ut" id="u6"></td><td>ton</td><td>Gods per deklarerat anlöp<small>gods / deklarerade anlöp</small></td><td></td><td></td></tr>
+<tr><td class="v ut" id="u7"></td><td>procent</td><td>Debiterade anlöp, andel av deklarerade<small>debiterade / deklarerade</small></td><td></td><td>Andelen gäller anlöp, inte ton</td></tr>
+<tr><td class="v ut" id="u8"></td><td>kr</td><td>Farledsavgift på gods och fartyg per ton<small>(fartyg + gods) / ton</small></td><td></td><td></td></tr>
+</table>
+</div>
+</section>
+<section id="utdata_tabell5">
+<h2><a href="#utdata_tabell5">Tabell 5. Resultat och rörelsemarginal</a></h2>
+<div class="rull">
+<table><colgroup><col><col><col><col><col></colgroup>
+<tr><th>Värde</th><th>Enhet</th><th>Nyckeltal</th><th>Mål</th><th>Kommentar</th></tr>
+<tr><td class="v ut" id="u9"></td><td>mnkr</td><td>Rörelseresultat<small>intäkter − kostnader</small></td><td></td><td>Årsredovisningen visar 109 på grund av avrundning</td></tr>
+<tr><td class="v ut" id="u10"></td><td>procent</td><td>Rörelsemarginal efter avskrivningar<small>resultat / intäkter</small></td><td></td><td>Rätt räknat, men inte det mått målet gäller</td></tr>
+<tr><td class="v ut" id="u11"></td><td>procent</td><td>Justerad rörelsemarginal 2025<small>(resultat + avskrivningar) / (intäkter − bidrag från Trafikverket)</small></td><td></td><td>Årsredovisningens definition (not 37)</td></tr>
+</table>
+</div>
+</section>
 <p class="kalla">Alla belopp är riksgenomsnitt för affärsverket, inte priset i en viss hamn. Den faktiska avgiften beror bland annat på fartygets storlek, godsmängd och rabatter.</p>
-<h2 id="kalla"><a href="#kalla">Källa</a></h2><p class="kalla">Sjöfartsverket (2026) <i>Årsredovisning 2025</i>. Norrköping: Sjöfartsverket. Tillgänglig: <a href="https://sjofartsverket.se/globalassets/sjov-ar-2025.pdf">https://sjofartsverket.se/globalassets/sjov-ar-2025.pdf</a> (hämtad 2026-12-08). <i>Källa för alla indata.</i></p>
-<footer><p>Siffrorna är hämtade ur angiven källa och inte kvalitetssäkrade. Beräkningarna är mina egna.</p><p>Kent Lundgren · Version 1.2 · 2026-12-08</p></footer>
+<h2 id="kalla"><a href="#kalla">Källa</a></h2>
+<p class="kalla">Sjöfartsverket (2026) <i>Årsredovisning 2025</i>. Norrköping: Sjöfartsverket. Tillgänglig: <a href="https://sjofartsverket.se/globalassets/sjov-ar-2025.pdf">https://sjofartsverket.se/globalassets/sjov-ar-2025.pdf</a> (hämtad 2026-12-08). <i>Källa för alla indata.</i></p>
+<footer>
+<p>Siffrorna är hämtade ur angiven källa och inte kvalitetssäkrade. Beräkningarna är mina egna.</p>
+<p>Kent Lundgren · Version 1.3 · 2026-12-09</p></footer>
 <a class="corner cl" href="https://github.com/kentlundgren/Ovrigt/tree/main/Test/sjofart/nyckeltal" target="_blank" rel="noopener">{ } GitHub</a><button type="button" class="corner cr" id="teknik">&lt;/&gt; teknik</button>
-<dialog id="m"><h2>Teknik</h2><p>En fristående HTML-fil. JavaScript räknar om de gröna fälten när ett gult eller grått fält ändras. Inga externa bibliotek, ingenting sparas.</p><form method="dialog"><button>Stäng</button></form></dialog>
+<dialog id="m">
+<h2>Teknik</h2>
+<p>En fristående HTML-fil. JavaScript räknar om de gröna fälten när ett gult eller grått fält ändras. Inga externa bibliotek, ingenting sparas.</p>
+<form method="dialog"><button>Stäng</button></form>
+</dialog>
 <script>const F=[["u0",v=>(v.ff+v.fg)*1e6/v.deb,0],["u1",v=>v.lo*1e6/v.be,0],["u2",v=>(v.ff+v.fg)*1e6/v.deb+v.n*v.lo*1e6/v.be,0],["u3",v=>v.a70/100*v.sj*1e6/v.deb,0],["u4",v=>100*(v.ff+v.fg)/v.sj,1],["u5",v=>v.gods/v.deb,0],["u6",v=>v.gods/v.dek,0],["u7",v=>100*v.deb/v.dek,1],["u8",v=>(v.ff+v.fg)*1e6/v.gods,2],["u9",v=>v.int-v.kost,0],["u10",v=>100*(v.int-v.kost)/v.int,1],["u11",v=>100*(v.int-v.kost+v.avs)/(v.int-v.trv),1]], IDS=['sj', 'ff', 'fg', 'lo', 'be', 'deb', 'dek', 'gods', 'int', 'kost', 'avs', 'trv', 'ek', 'cyk', 'n', 'a70'];
 function rakna(){const v={};IDS.forEach(i=>v[i]=parseFloat(document.getElementById(i).value.replace(/\s/g,'').replace(',','.')));
 F.forEach(([id,f,d])=>{const x=f(v);document.getElementById(id).textContent=isFinite(x)?x.toLocaleString('sv-SE',{minimumFractionDigits:d,maximumFractionDigits:d}):'–';});}
