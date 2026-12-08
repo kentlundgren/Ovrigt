@@ -37,6 +37,7 @@ verifierar läget själv.
 | [`Hemma/Matlagning/Pasta/`](Hemma/Matlagning/Pasta/) | Italienska pastarätter med historia – Prästdödaren, Carbonara, Arrabbiata |
 | [`Fritid/ol_Tyskland/`](Fritid/ol_Tyskland/) | Ölkalkylen – lönar det sig att köra till Tyskland? |
 | [`Claude_kostnad/`](Claude_kostnad/) | Claude-kostnad – ligger jag i fas med mitt Pro-abonnemang? |
+| [`Test/`](https://kentlundgren.github.io/Ovrigt/Test/) | Försök med diagram och öppna siffror, bland annat [Sjöfarten i siffror](https://kentlundgren.github.io/Ovrigt/Test/sjofart/) |
 | `main_has_no_remote_branch.html` | Biprojekt: Git & GitHub-guide – koppla Cursor till GitHub |
 | `KentLundgren/` | **Gitignorerad, spåras inte i det här repot.** Se eget avsnitt nedan. |
 
