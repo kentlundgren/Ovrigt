@@ -11,6 +11,11 @@ Fyra diagram över anlöp, lotsning, resultat, intäkter och kostnader, byggda p
 
 Siffrorna är hämtade ur angiven källa och inte kvalitetssäkrade. Kontrollera mot källan.
 
+## Delningslänkar
+
+- Anlöp: [anlöp och gods](https://kentlundgren.github.io/Ovrigt/Test/sjofart/anlop/)
+- Lotsning: [lotsning](https://kentlundgren.github.io/Ovrigt/Test/sjofart/lotsning/)
+
 ## Repo
 
 - GitHub: https://github.com/kentlundgren/Ovrigt/tree/main/Test/sjofart
