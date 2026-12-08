@@ -2,7 +2,7 @@
 <html lang="sv"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Räkna själv: nyckeltal för sjöfarten 2025</title>
-<!-- UPPDATERING 2026-12-09: version 1.3, radbrytningar i koden -->
+<!-- UPPDATERING 2026-12-09: version 1.4, notering om lägre farledsavgift 2023–2024 -->
 <meta name="description" content="Räkna själv: avgift och gods per anlöp och rörelsemarginal, ur Sjöfartsverkets årsredovisning 2025.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Vad kostar ett anlöp?">
@@ -23,7 +23,10 @@ input{font:inherit;width:100%;box-sizing:border-box;text-align:right;border:0;ba
 .nyckel span{display:inline-block;padding:2px 22px;margin-right:6px;border:1px solid #d0dce8}
 small,footer,.kalla{color:#52606d;font-size:.82rem}small{display:block}
 .not{background:#e8f1fc;border-left:4px solid #2a78d6;padding:10px 14px}
-.corner{position:fixed;bottom:14px;font:.78rem "Courier New",monospace;color:#52606d;background:#fff;border:1px solid #d0dce8;border-radius:999px;padding:.3rem .7rem;text-decoration:none;cursor:pointer;opacity:.55}.corner:hover,.corner:focus{opacity:1}.cl{left:14px}.cr{right:14px}</style></head><body>
+.term{border-bottom:2px dotted #52606d;cursor:help;position:relative}
+.term:hover::after,.term:focus::after{content:attr(data-t);position:absolute;left:0;top:calc(100% + 6px);z-index:5;width:300px;background:#14212e;color:#fff;border-radius:8px;padding:10px 12px;font-size:.82rem;line-height:1.45}
+.corner{position:fixed;bottom:14px;font:.78rem "Courier New",monospace;color:#52606d;background:#fff;border:1px solid #d0dce8;border-radius:999px;padding:.3rem .7rem;text-decoration:none;cursor:pointer;opacity:.55}.corner:hover,.corner:focus{opacity:1}.cl{left:14px}.cr{right:14px}.kalla,.k{overflow-wrap:anywhere}
+</style></head><body>
 <p><a href="../">← Sjöfarten i siffror</a></p>
 <h1>Räkna själv: nyckeltal för sjöfarten 2025</h1>
 <p>Vad betalar ett lastfartyg för ett anlöp, hur mycket gods har det med sig och hur räknas rörelsemarginalen? Ändra ett gult eller grått fält så räknas de gröna om.</p>
@@ -66,14 +69,15 @@ small,footer,.kalla{color:#52606d;font-size:.82rem}small{display:block}
 <div class="rull">
 <table><colgroup><col><col><col><col><col></colgroup>
 <tr><th>Värde</th><th>Enhet</th><th>Nyckeltal</th><th>Mål</th><th>Kommentar</th></tr>
-<tr><td class="v ut" id="u0"></td><td>kr</td><td>Farledsavgift per debiterat anlöp<small>(fartyg + gods) / debiterade anlöp</small></td><td></td><td></td></tr>
+<tr><td class="v ut" id="u0"></td><td>kr</td><td><span class="term" tabindex="0" data-t="2023 och 2024 var farledsavgiften lägre, eftersom staten gav 300 mnkr i klimatkompensation. Ett anlöp med lots in och ut kostade ungefär 97 600 kr 2024, mot 121 000 kr 2025. En del av skillnaden beror på att avgifterna höjdes 2025.">Farledsavgift per debiterat anlöp</span><small>(fartyg + gods) / debiterade anlöp</small></td><td></td><td></td></tr>
 <tr><td class="v ut" id="u1"></td><td>kr</td><td>Lotsavgift per lotsbeställning<small>lotsavgifter / beställningar</small></td><td></td><td>Snitt för alla fartyg</td></tr>
-<tr><td class="v ut" id="u2"></td><td>kr</td><td>Avgifter per anlöp med lots<small>farledsavgift + antal lotsningar × lotsavgift</small></td><td></td><td>Hamnens egna avgifter ingår inte</td></tr>
+<tr><td class="v ut" id="u2"></td><td>kr</td><td><span class="term" tabindex="0" data-t="2023 och 2024 var farledsavgiften lägre, eftersom staten gav 300 mnkr i klimatkompensation. Ett anlöp med lots in och ut kostade ungefär 97 600 kr 2024, mot 121 000 kr 2025. En del av skillnaden beror på att avgifterna höjdes 2025.">Avgifter per anlöp med lots</span><small>farledsavgift + antal lotsningar × lotsavgift</small></td><td></td><td>Hamnens egna avgifter ingår inte</td></tr>
 <tr><td class="v ut" id="u3"></td><td>kr</td><td>Sjöfartsavgift per anlöp enligt 70-procentsantagandet<small>andel × sjöfartsavgifter / debiterade anlöp</small></td><td></td><td>För jämförelse</td></tr>
 <tr><td class="v ut" id="u4"></td><td>procent</td><td>Farledsavgift från lastfartyg, andel av sjöfartsavgifterna<small>(fartyg + gods) / sjöfartsavgifter</small></td><td></td><td>Lotsavgifterna är inte fördelade på fartygstyp</td></tr>
 </table>
 </div>
 </section>
+<p class="not" id="politik"><b>Farledsavgiften kan påverkas politiskt.</b> 2023 och 2024 var farledsavgiften lägre, eftersom staten gav 300 mnkr i klimatkompensation. Ett anlöp med lots in och ut kostade ungefär 97 600 kr 2024, mot 121 000 kr 2025. En del av skillnaden beror på att avgifterna höjdes 2025. Lotsavgiften sänktes inte (<a href="https://sjofartsverket.se/sv/om-oss/nyheter-och-press/nyheter/nu-blir-det-billigare-for-sjofarten">Sjöfartsverket, 2022</a>). Jämförelsen finns i <a href="../#tabell6">tabell 6 på huvudsidan</a>.</p>
 <section id="utdata_tabell4">
 <h2><a href="#utdata_tabell4">Tabell 4. Last per anlöp, lastfartyg</a></h2>
 <div class="rull">
@@ -98,11 +102,12 @@ small,footer,.kalla{color:#52606d;font-size:.82rem}small{display:block}
 </div>
 </section>
 <p class="kalla">Alla belopp är riksgenomsnitt för affärsverket, inte priset i en viss hamn. Den faktiska avgiften beror bland annat på fartygets storlek, godsmängd och rabatter.</p>
-<h2 id="kalla"><a href="#kalla">Källa</a></h2>
-<p class="kalla">Sjöfartsverket (2026) <i>Årsredovisning 2025</i>. Norrköping: Sjöfartsverket. Tillgänglig: <a href="https://sjofartsverket.se/globalassets/sjov-ar-2025.pdf">https://sjofartsverket.se/globalassets/sjov-ar-2025.pdf</a> (hämtad 2026-12-08). <i>Källa för alla indata.</i></p>
+<h2 id="kalla"><a href="#kalla">Källor</a></h2>
+<p class="kalla">Sjöfartsverket (2022) <i>Nu blir det billigare för sjöfarten</i>. Nyhet 9 december. Tillgänglig: <a href="https://sjofartsverket.se/sv/om-oss/nyheter-och-press/nyheter/nu-blir-det-billigare-for-sjofarten">https://sjofartsverket.se/sv/om-oss/nyheter-och-press/nyheter/nu-blir-det-billigare-for-sjofarten</a> (hämtad 2026-12-09). <i>(Belägger att farledsavgiften sänktes 2023 och 2024.)</i></p>
+<p class="kalla">Sjöfartsverket (2026) <i>Årsredovisning 2025</i>. Norrköping: Sjöfartsverket. Tillgänglig: <a href="https://sjofartsverket.se/globalassets/sjov-ar-2025.pdf">https://sjofartsverket.se/globalassets/sjov-ar-2025.pdf</a> (hämtad 2026-12-08). <i>(Källa för alla indata.)</i></p>
 <footer>
-<p>Siffrorna är hämtade ur angiven källa och inte kvalitetssäkrade. Beräkningarna är mina egna.</p>
-<p>Kent Lundgren · Version 1.3 · 2026-12-09</p></footer>
+<p>Siffrorna är hämtade ur angivna källor och inte kvalitetssäkrade. Beräkningarna är mina egna.</p>
+<p>Kent Lundgren · Version 1.4 · 2026-12-09</p></footer>
 <a class="corner cl" href="https://github.com/kentlundgren/Ovrigt/tree/main/Test/sjofart/nyckeltal" target="_blank" rel="noopener">{ } GitHub</a><button type="button" class="corner cr" id="teknik">&lt;/&gt; teknik</button>
 <dialog id="m">
 <h2>Teknik</h2>
