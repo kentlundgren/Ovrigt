@@ -21,6 +21,12 @@ Samlar övriga webbprojekt (inte Ekonomi, inte ArbetenSokta):
 Det finns **ingen** `agents.md` i detta repo. Regler för Claude ligger i denna fil
 samt i eventuella undermappars egna `CLAUDE.md`.
 
+### Sidor i `Test/` med underlag på annat håll
+
+Hör en sida i `Test/` ihop med privat underlag, står det i `Publika_sidor.md` i
+det lokala projektet `..\ArbetenSokta\`. Titta där innan en sådan sida ändras,
+flyttas eller tas bort. Skriv inget ur det privata projektet i det här repot.
+
 ### Skills för löpande text
 
 Humanizer ligger som **användarskill** (inte i detta repo):
