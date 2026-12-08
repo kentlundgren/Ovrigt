@@ -20,6 +20,10 @@ Siffrorna är hämtade ur angiven källa och inte kvalitetssäkrade. Kontrollera
 
 - [Nyckeltal för sjöfarten 2025](https://kentlundgren.github.io/Ovrigt/Test/sjofart/nyckeltal/): avgift och gods per anlöp samt rörelsemarginal
 
+## Bloggtext
+
+- [Vad kostar ett anlöp, och vem ska betala?](https://controllerutangranser.wordpress.com/2026/12/08/vad-kostar-ett-anlop-och-vem-ska-betala/): inlägget på Controller utan gränser. [Utkastet](https://github.com/kentlundgren/Ovrigt/blob/main/Test/sjofart/blogg_sjofart_261208.md)
+
 ## Repo
 
 - GitHub: https://github.com/kentlundgren/Ovrigt/tree/main/Test/sjofart
