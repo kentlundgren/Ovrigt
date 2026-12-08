@@ -2,7 +2,7 @@
 
 - **Live:** [https://kentlundgren.github.io/Ovrigt/Test/sjofart/](https://kentlundgren.github.io/Ovrigt/Test/sjofart/)
 
-Tre diagram över anlöp, lotsning och rörelseresultat, byggda på Sjöfartsverkets årsredovisning 2025, med en fråga under varje.
+Fyra diagram över anlöp, lotsning, resultat, intäkter och kostnader, byggda på Sjöfartsverkets årsredovisning 2025, med analys och en fråga under varje, samt en tabell över anslagen 2024–2027.
 
 | Fil | Innehåll |
 | --- | --- |
