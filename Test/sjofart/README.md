@@ -16,6 +16,10 @@ Siffrorna är hämtade ur angiven källa och inte kvalitetssäkrade. Kontrollera
 - Anlöp: [anlöp och gods](https://kentlundgren.github.io/Ovrigt/Test/sjofart/anlop/)
 - Lotsning: [lotsning](https://kentlundgren.github.io/Ovrigt/Test/sjofart/lotsning/)
 
+## Räkna själv
+
+- [Nyckeltal för sjöfarten 2025](https://kentlundgren.github.io/Ovrigt/Test/sjofart/nyckeltal/): avgift och gods per anlöp samt rörelsemarginal
+
 ## Repo
 
 - GitHub: https://github.com/kentlundgren/Ovrigt/tree/main/Test/sjofart
