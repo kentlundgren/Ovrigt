@@ -3,8 +3,8 @@
 **Mapp:** `C:\Users\kentl\OneDrive\AI\Claude\Ovrigt`
 **Repo:** [kentlundgren/Ovrigt](https://github.com/kentlundgren/Ovrigt)
 **Live:** https://kentlundgren.github.io/Ovrigt/
-**Senast uppdaterad:** 2026-09-02
-**Version:** 1.3
+**Senast uppdaterad:** 2026-12-08
+**Version:** 1.4
 
 ---
 
@@ -187,7 +187,5 @@ Skriver Kent nyckelordet **månadsrapport** (eventuellt med månad), eller fråg
 - 2026-09-02 (v1.3): Ny regel — personnamn i GitHub-innehåll ska skrivas som
   initialer, om inte namnet kommer från en formell offentlig källa. Tänkt att
   gälla övergripande för alla repon, inte bara Ovrigt.
-
----
-
-_CLAUDE.md v1.3, 2026-09-02_
+- 2026-12-08 (v1.4): Sidor i `Test/` med underlag på annat håll. Versionen står
+  bara överst i filen.

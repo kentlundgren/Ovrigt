@@ -1,6 +1,6 @@
 # Ovrigt – Kent Lundgrens övriga projekt
 
-_Version 1.8, 2026-09-02_
+_Version 1.9, 2026-12-08_
 
 ---
 
@@ -343,7 +343,3 @@ skillnad från `main` som ska hålla den färdiga, driftsatta koden.
 Repo: [kentlundgren/Ovrigt](https://github.com/kentlundgren/Ovrigt)
 
 Commit och push är alltid användarens (Kents) ansvar.
-
----
-
-_README v1.8, 2026-09-02_
