@@ -2,7 +2,7 @@
 
 - **Live:** [https://kentlundgren.github.io/Ovrigt/Test/sjofart/modell/tur/](https://kentlundgren.github.io/Ovrigt/Test/sjofart/modell/tur/) (fungerar först när mappen är pushad)
 
-En sida som visar bilder och sidor ur [Så hanterar jag data](https://kentlundgren.github.io/Ovrigt/Test/sjofart/modell/) och [Sjöfarten i siffror](https://kentlundgren.github.io/Ovrigt/Test/sjofart/) i en fast ordning, ett steg i taget, i en ram. Stegen är: Jeeves, QlikView, utomhusbadet, hela kedjan (Diagram 3), modellen och sjöfartssidan.
+En sida som visar bilder och sidor ur [Så hanterar jag data](https://kentlundgren.github.io/Ovrigt/Test/sjofart/modell/) och [Sjöfarten i siffror](https://kentlundgren.github.io/Ovrigt/Test/sjofart/) i en fast ordning, ett steg i taget, i en ram. Stegen är: Jeeves, QlikView, utomhusbadet, hela kedjan (Diagram 3), input-output-modellen (bildspelet) och sjöfartens bildspel, bild 1.
 
 Bläddra med pilknapparna, piltangenter eller mellanslag, siffertangenterna 1–6 eller klick på ett steg överst. `F` ger helskärm, och "Öppna i ny flik" öppnar det aktuella steget för sig. `#` med stegets nummer i adressen öppnar ett visst steg, till exempel `#4`.
 

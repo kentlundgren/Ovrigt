@@ -1,5 +1,6 @@
 /*
  * Visning i fast ordning.
+ * UPPDATERING 2026-12-09: steg 5 heter Input-output-modell och visar bildspelet, steg 6 visar bild 1 i sjöfartens bildspel. Version 1.1.
  * UPPDATERING 2026-12-09: ny sida. Version 1.0.
  *
  * Ändra ordningen här: en rad per steg. "namn" syns i stegraden, "url" är sidan som visas.
@@ -14,8 +15,8 @@ const STEG = [
   { namn: 'QlikView', url: BAS + 'modell/bildspel/#QlikView' },
   { namn: 'Utomhusbadet', url: BAS + 'modell/bildspel/#Utomhusbad' },
   { namn: 'Hela kedjan', url: BAS + 'modell/bildspel/#Diagram3' },
-  { namn: 'Modellen', url: BAS + 'modell/' },
-  { namn: 'Sjöfarten i siffror', url: BAS }
+  { namn: 'Input-output-modell', url: BAS + 'modell/bildspel/' },
+  { namn: 'Sjöfarten i siffror, i olika format', url: BAS + 'bildspel/#1' }
 ];
 
 let nu = 0;
