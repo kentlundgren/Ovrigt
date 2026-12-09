@@ -1,4 +1,4 @@
-/* Så hanterar jag data: in, omvandla, ut. Version 1.5, 2026-12-09. */
+/* Så hanterar jag data: in, omvandla, ut. Version 1.6, 2026-12-09. */
 
 :root {
   --text: #14212e;
@@ -381,3 +381,6 @@ footer { margin-top: 30px; text-align: center; }
   .chipetikett { display: block; }
   .kedjapil::before { content: '⬇'; }
 }
+.chiptext { font-weight: 400; }
+.chip .term { font-weight: 700; text-align: left; }
+.chip .term::after { font-weight: 400; text-align: left; }

@@ -1,5 +1,6 @@
 /*
  * Så hanterar jag data: in, omvandla, ut.
+ * UPPDATERING 2026-12-09: extra ansvar i fetstil med förklaring vid hovring i Diagram 3. Version 1.6.
  * UPPDATERING 2026-12-09: Diagram 3, kedjan från indata via omvandling till rapporter i fyra organisationer. Version 1.5.
  * UPPDATERING 2026-12-09: direktlänk till varje rubrik, diagram och tabell: klick på rubriken kopierar adressen och visar # vid hovring. Version 1.3.
  * UPPDATERING 2026-12-09: pilar mellan stegen, etiketterna Input, Omvandling och Output, siffror i oordning in och i ordning i mitten. Version 1.2.
@@ -599,31 +600,35 @@ const KEDJOR = [
   {
     org: 'Producerande företag: SCA',
     indata: 'Jeeves', omvandling: 'Agresso', rapporter: 'Excel-rapporter',
-    text: 'Jag var med i ERP-systemet Jeeves (produktionsdata). Datan fördes över till ekonomisystemet Agresso, och därifrån producerades rapporter i Excel.'
+    ansvar: { indata: 'Jag var med i en utvecklingsgrupp för Jeeves.' },
+    text: 'Jag var med i ERP-systemet Jeeves (produktionsdata) och i en utvecklingsgrupp för det. Datan fördes över till ekonomisystemet Agresso, och därifrån producerades rapporter i Excel.'
   },
   {
     org: 'Statlig myndighet: SiS',
     indata: 'Agresso', omvandling: 'QlikView', rapporter: 'Excel- och QlikView-rapporter',
-    text: 'Ekonomidata fanns i Agresso, omvandlades i QlikView och blev rapporter i Excel och i QlikView.'
+    ansvar: { omvandling: 'Jag införde QlikView vid SiS institutioner i södra Sverige.' },
+    text: 'Ekonomidata fanns i Agresso, omvandlades i QlikView och blev rapporter i Excel och i QlikView. Jag införde QlikView vid SiS institutioner i södra Sverige.'
   },
   {
     org: 'Landskrona stad',
     indata: 'UB4', omvandling: 'Planacy', rapporter: 'Stratsys-rapporter',
-    text: 'Ekonomidata fanns i UB4, omvandlades i Planacy och blev rapporter i Stratsys.'
+    ansvar: { omvandling: 'Jag var med och införde Planacy.' },
+    text: 'Ekonomidata fanns i UB4, omvandlades i Planacy och blev rapporter i Stratsys. Jag var med och införde Planacy.'
   },
   {
     org: 'Simrishamns kommun',
     indata: 'Raindance', omvandling: 'Hypergene', rapporter: 'Rapporter i Word',
-    text: 'Jag hämtade ekonomidata från Raindance, matade in ekonomi- och verksamhetsdata i Hypergene och skapade därifrån verksamhetsrapporter i Word. Rapporterna matades sedan in i ett diariesystem.'
+    ansvar: { omvandling: 'Jag gjorde alla enhetschefer mer förtrogna med Hypergene när prognoser, budget och annan information om verksamheten skulle matas in.' },
+    text: 'Jag hämtade ekonomidata från Raindance, matade in ekonomi- och verksamhetsdata i Hypergene och skapade därifrån verksamhetsrapporter i Word. Rapporterna matades sedan in i ett diariesystem. Jag gjorde alla enhetschefer mer förtrogna med Hypergene när prognoser, budget och annan information om verksamheten skulle matas in.'
   }
 ];
 
 function ritaKedjor() {
   const yta = document.getElementById('kedjor');
   yta.textContent = '';
-  const chip = (klass, etikett, text) => el('span', { class: 'chip ' + klass }, [
+  const chip = (klass, etikett, text, tips) => el('span', { class: 'chip ' + klass }, [
     el('small', { class: 'chipetikett', text: etikett }),
-    el('b', { text: text })
+    tips ? el('b', { class: 'term', 'data-tip': tips, text: text }) : el('span', { class: 'chiptext', text: text })
   ]);
   KEDJOR.forEach((k, i) => {
     const text = el('p', { class: 'kedjatext', id: 'kedjatext' + i, hidden: '', text: k.text });
@@ -631,11 +636,11 @@ function ritaKedjor() {
       type: 'button', class: 'kedjarad', 'aria-expanded': 'false', 'aria-controls': 'kedjatext' + i
     }, [
       el('span', { class: 'kedjaorg', text: k.org }),
-      chip('in', 'Indata', k.indata),
+      chip('in', 'Indata', k.indata, k.ansvar.indata),
       el('span', { class: 'kedjapil', 'aria-hidden': 'true' }),
-      chip('mitten', 'Omvandling', k.omvandling),
+      chip('mitten', 'Omvandling', k.omvandling, k.ansvar.omvandling),
       el('span', { class: 'kedjapil', 'aria-hidden': 'true' }),
-      chip('ut', 'Rapporter', k.rapporter)
+      chip('ut', 'Rapporter', k.rapporter, k.ansvar.rapporter)
     ]);
     rad.addEventListener('click', () => {
       const oppen = rad.getAttribute('aria-expanded') === 'true';
