@@ -1,5 +1,6 @@
 /*
  * Bildspel: så hanterar jag data (in, omvandla, ut).
+ * UPPDATERING 2026-12-09: indata i svagt gult, med en rad som förklarar det. Version 1.5.
  * UPPDATERING 2026-12-09: huvudbilder är Diagram 1 och Data ut (Ut); övriga, även Diagram 3, är underbilder; pilar och svep går bara mellan huvudbilderna. Version 1.3.
  * UPPDATERING 2026-12-09: svepet kräver 40 px i sidled och tar inte tabeller som bara är rullbara; version 1.1.
  * UPPDATERING 2026-12-09: ny sida. Version 1.0.
@@ -79,7 +80,7 @@ function modellbild() {
   const rad = el('div', { class: 'modell' });
   zoner.forEach(([nyckel, etikett], i) => {
     const zon = FALLET[nyckel];
-    const sektion = el('div', { class: 'zon' + (nyckel === 'mitten' ? ' mitten' : '') }, [
+    const sektion = el('div', { class: 'zon' + (nyckel === 'mitten' ? ' mitten' : '') + (nyckel === 'in' ? ' in' : '') }, [
       el('p', { class: 'etikett', text: etikett }),
       piktogram(nyckel),
       el('h3', { text: zon.rubrik }),
@@ -96,6 +97,7 @@ function modellbild() {
   return bild('Diagram1', 'Så hanterar jag data: in, omvandla, ut', null, [
     el('p', { class: 'lead', text: 'En så kallad input-output-modell av hur jag går tillväga. Rutor med en pil öppnar en berättelse.' }),
     rad,
+    el('p', { class: 'not', text: 'Svagt gult markerar indata, som i mina kalkyler.' }),
     kallrad('Modell: input-output-modell, se Wikipedia (u.å.), IPO model, en.wikipedia.org/wiki/IPO_model.')
   ]);
 }

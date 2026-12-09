@@ -1,5 +1,6 @@
 /*
  * Så hanterar jag data: in, omvandla, ut.
+ * UPPDATERING 2026-12-09: Input-zonen får klassen in (svagt gul). Version 1.10.
  * UPPDATERING 2026-12-09: data, hjälpfunktioner och ritning av tabell och kurva flyttade till delat.js, som bildspelet också använder. Version 1.9.
  * UPPDATERING 2026-12-09: extra ansvar i fetstil med förklaring vid hovring i Diagram 3. Version 1.6.
  * UPPDATERING 2026-12-09: Diagram 3, kedjan från indata via omvandling till rapporter i fyra organisationer. Version 1.5.
@@ -52,7 +53,7 @@ function ritaModell() {
   const fall = FALL[aktivtFall];
   const yta = document.getElementById('modell');
   yta.textContent = '';
-  yta.appendChild(byggZon('', 'in', fall.in));
+  yta.appendChild(byggZon('in', 'in', fall.in));
   yta.appendChild(el('div', { class: 'pil', 'aria-hidden': 'true' }));
   yta.appendChild(byggZon('mitten', 'mitten', fall.mitten));
   yta.appendChild(el('div', { class: 'pil', 'aria-hidden': 'true' }));

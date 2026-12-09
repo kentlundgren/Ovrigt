@@ -93,6 +93,7 @@ a { color: #0b5cad; }
   padding: 10px;
   background: #fafcff;
 }
+.zon.in { background: #FFF9C4; border-color: #d6cb7a; }
 .zon.mitten {
   border-color: var(--bla);
   background: var(--bla-ljus);
@@ -369,6 +370,7 @@ footer { margin-top: 30px; text-align: center; }
   background: #fafcff;
   border: 1px solid var(--kant);
 }
+.chip.in { background: #FFF9C4; border-color: #d6cb7a; }
 .chip.mitten { background: var(--bla-ljus); border-color: var(--bla); }
 .chip.ut { background: var(--gron); }
 .chipetikett { display: none; font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; color: var(--dam); }

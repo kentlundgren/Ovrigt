@@ -1,4 +1,4 @@
-/* Bildspel: så hanterar jag data. Version 1.3, 2026-12-09. */
+/* Bildspel: så hanterar jag data. Version 1.5, 2026-12-09. */
 
 :root {
   --text: #14212e;
@@ -88,6 +88,7 @@ html, body, .bild * { touch-action: pan-y; }
   padding: 10px 12px;
   background: #fafcff;
 }
+.zon.in { background: #FFF9C4; border-color: #d6cb7a; }
 .zon.mitten { border-color: var(--bla); background: var(--bla-ljus); }
 .zon h3 { margin: 0 0 2px; font-size: clamp(1rem, 2.3vh, 1.35rem); color: var(--bla); }
 .zon .undertext { margin: 0 0 8px; font-size: .9rem; color: var(--dam); }
@@ -220,6 +221,7 @@ svg.linje { width: 100%; height: auto; max-height: 42vh; }
   color: var(--text);
   text-decoration: none;
 }
+.chip.in { background: #FFF9C4; border-color: #d6cb7a; }
 .chip.mitten { background: var(--bla-ljus); border-color: var(--bla); }
 .chip.ut { background: var(--gron); }
 .chip.vald { border: 3px solid var(--bla); font-weight: 700; }
