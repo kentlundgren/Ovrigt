@@ -1,5 +1,6 @@
 /*
  * Bildspel: så hanterar jag data (in, omvandla, ut).
+ * UPPDATERING 2026-12-09: förklaring av BI-system under Diagram 3; lyssnar också på hashchange. Version 1.6.
  * UPPDATERING 2026-12-09: indata i svagt gult, med en rad som förklarar det. Version 1.5.
  * UPPDATERING 2026-12-09: huvudbilder är Diagram 1 och Data ut (Ut); övriga, även Diagram 3, är underbilder; pilar och svep går bara mellan huvudbilderna. Version 1.3.
  * UPPDATERING 2026-12-09: svepet kräver 40 px i sidled och tar inte tabeller som bara är rullbara; version 1.1.
@@ -183,6 +184,7 @@ function kedjebild() {
   });
   return bild('Diagram3', 'Hela kedjan: från indata till rapport', { id: 'Diagram1', text: 'Tillbaka till modellen' }, [
     el('p', { class: 'lead', text: 'Jag är van vid att ta ansvar för hela kedjan av data: från indata, via omvandling, till rapporter.' }),
+    el('p', { class: 'not', text: BI_TEXT }),
     rubrikrad,
     el('div', { class: 'kedjor' }, rader),
     kallrad('Fetstil och pil: där jag hade ett extra ansvar. Klicka för att läsa vilket.')
@@ -259,6 +261,7 @@ function startaBladdring() {
     till(l.dataset.till, true);
   });
   window.addEventListener('popstate', () => till(location.hash.slice(1), false));
+  window.addEventListener('hashchange', () => till(location.hash.slice(1), false));
   document.getElementById('helskarm').addEventListener('click', () => (
     document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()));
 

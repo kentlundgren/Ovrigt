@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <!--
   Så hanterar jag data: in, omvandla, ut (klickbar modell).
+  UPPDATERING 2026-12-09: förklaring av BI-system (beslutsstödsystem) under Diagram 3. Version 1.11.
   UPPDATERING 2026-12-09: indata i svagt gult (Input-zonen och Indata-rutorna i Diagram 1 och 3), som i mina kalkyler. Version 1.10.
   UPPDATERING 2026-12-09: länk till bildspelet (bildspel/), och delat.js med data och ritning som både sidan och bildspelet använder. Version 1.9.
   UPPDATERING 2026-12-09: källa för input-output-modellen (Wikipedia, IPO model). Version 1.8.
@@ -52,7 +53,7 @@
     </p>
     <p class="ingress">
       Se hur det ser ut i praktiken: <a href="../">Sjöfarten i siffror 2021–2025</a>, där modellen används på verkliga siffror.
-      Samma innehåll finns som <a href="bildspel/">bildspel</a>, att bläddra i eller visa på en skärm.
+      Samma innehåll finns som <a href="bildspel/">bildspel</a>, att bläddra i eller visa på en skärm, och som <a href="tur/">visning i fast ordning</a>.
     </p>
     <div class="val" role="group" aria-label="Välj exempel">
       <button type="button" id="fallMitt" aria-pressed="true">Mina erfarenheter</button>
@@ -136,6 +137,7 @@
         <div id="kedjor" class="kedjor"></div>
         <p class="forkl">Fetstil: där jag hade ett extra ansvar. Peka på namnet eller klicka på raden för att läsa vilket.</p>
       </figure>
+      <p id="biText"></p>
       <h3 id="TabellEllerDiagram">Tabell eller diagram i rapporten</h3>
       <p>
         Min erfarenhet är att många BI-system är bra på att presentera data som tabeller, men att det är svårare att få fram
@@ -188,7 +190,7 @@
   </main>
 
   <footer>
-    <p class="versionsrad">Kent Lundgren · Version 1.10 · 2026-12-09</p>
+    <p class="versionsrad">Kent Lundgren · Version 1.11 · 2026-12-09</p>
   </footer>
 
   <a class="corner corner-left" href="https://github.com/kentlundgren/Ovrigt/tree/main/Test/sjofart/modell" target="_blank" rel="noopener">{ } GitHub</a>

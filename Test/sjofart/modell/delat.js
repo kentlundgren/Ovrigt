@@ -419,6 +419,9 @@ function ritaKurva(m) {
 // Diagram 3: hela kedjan i fyra organisationer
 // ---------------------------------------------------------------------------
 
+// Förklaring till Diagram 3: allmän information, den används av både sidan och bildspelet.
+const BI_TEXT = 'Den som arbetar som controller eller med verksamhetsanalys vill ta fram bra rapporter: diagram, tabeller och text som beskriver verksamheten och hur väl målen uppfylls. Det görs ofta i så kallade BI-system (beslutsstödsystem), alltså IT-system som ska ge underlag till beslut, till exempel Hypergene och Stratsys.';
+
 const KEDJOR = [
   {
     org: 'Producerande företag: SCA',

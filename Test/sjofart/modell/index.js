@@ -1,5 +1,6 @@
 /*
  * Så hanterar jag data: in, omvandla, ut.
+ * UPPDATERING 2026-12-09: BI-texten under Diagram 3 hämtas ur delat.js. Version 1.11.
  * UPPDATERING 2026-12-09: Input-zonen får klassen in (svagt gul). Version 1.10.
  * UPPDATERING 2026-12-09: data, hjälpfunktioner och ritning av tabell och kurva flyttade till delat.js, som bildspelet också använder. Version 1.9.
  * UPPDATERING 2026-12-09: extra ansvar i fetstil med förklaring vid hovring i Diagram 3. Version 1.6.
@@ -231,6 +232,7 @@ ritaModell();
 ritaPresentation();
 ritaMappning();
 ritaKedjor();
+document.getElementById('biText').textContent = BI_TEXT;
 startaForklaringar();
 startaModal();
 startaAnkare();

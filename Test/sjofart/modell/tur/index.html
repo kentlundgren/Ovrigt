@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Så hanterar jag data: visning i fast ordning</title>
+  <!--
+    UPPDATERING 2026-12-09: ny sida. Version 1.0.
+    Visar bilder och sidor ur modellen och sjöfartssidan i en fast ordning, ett steg i taget.
+    Ordningen står i listan STEG i tur.js: ändra där för att byta ordning, lägga till eller ta bort steg.
+  -->
+  <meta name="description" content="Visning i fast ordning av bilder och sidor om hur jag hanterar data.">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+  <nav class="smulor" aria-label="Brödsmulor">
+    <ol>
+      <li><a href="../../">Sjöfarten i siffror</a></li>
+      <li><a href="../">Så hanterar jag data</a></li>
+      <li aria-current="page">Visning i fast ordning</li>
+    </ol>
+  </nav>
+
+  <header class="topp">
+    <h1 id="tur">Visning i fast ordning</h1>
+    <ol id="steglista" class="steglista" aria-label="Stegen"></ol>
+  </header>
+
+  <main id="ram"></main>
+
+  <div class="styr" role="group" aria-label="Bläddra">
+    <button type="button" id="bak" aria-label="Föregående steg">◀</button>
+    <span id="raknare" aria-live="polite"></span>
+    <button type="button" id="fram" aria-label="Nästa steg">▶</button>
+    <a id="nyFlik" href="#" target="_blank" rel="noopener">Öppna i ny flik</a>
+    <button type="button" id="helskarm" title="Helskärm (F)">Helskärm</button>
+  </div>
+
+  <p class="ver">Kent Lundgren · Version 1.0 · 2026-12-09</p>
+
+  <a class="corner corner-left" href="https://github.com/kentlundgren/Ovrigt/tree/main/Test/sjofart/modell/tur" target="_blank" rel="noopener">{ } GitHub</a>
+  <button type="button" class="corner corner-right" id="techBtn" aria-label="Tekniköversikt">&lt;/&gt; teknik</button>
+
+  <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalRubrik">
+    <div class="modal">
+      <button type="button" class="stang" id="modalStang" aria-label="Stäng">×</button>
+      <h2 id="modalRubrik">Hur den här sidan är byggd</h2>
+      <h3>Tekniken</h3>
+      <div class="tech-grid">
+        <div class="tech-card">
+          <h4>En ram och en lista</h4>
+          <p>Sidan visar andra sidor i en ram. Ordningen är en lista överst i <code>tur.js</code>: en rad per steg med rubrik och adress.</p>
+        </div>
+        <div class="tech-card">
+          <h4>Bläddra</h4>
+          <p>Pilknappar, piltangenter och mellanslag, siffertangenter, och <code>#</code> med stegets nummer i adressen. <code>F</code> ger helskärm.</p>
+        </div>
+      </div>
+      <h3>Metoden</h3>
+      <div class="tech-grid">
+        <div class="tech-card">
+          <h4>Bara publikt material</h4>
+          <p>Stegen är publika sidor. Sidan lägger inget eget innehåll till.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="tur.js"></script>
+</body>
+</html>
