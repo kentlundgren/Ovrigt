@@ -1,5 +1,7 @@
 /*
  * Bildspel: så hanterar jag data (in, omvandla, ut).
+ * UPPDATERING 2026-12-09: huvudbilder är Diagram 1 och Data ut (Ut); övriga, även Diagram 3, är underbilder; pilar och svep går bara mellan huvudbilderna. Version 1.3.
+ * UPPDATERING 2026-12-09: svepet kräver 40 px i sidled och tar inte tabeller som bara är rullbara; version 1.1.
  * UPPDATERING 2026-12-09: ny sida. Version 1.0.
  * Texter och siffror kommer ur ../delat.js, samma som modellsidan.
  */
@@ -26,12 +28,16 @@ const FALLET = FALL.mitt;
 const nodMed = (id) => ['in', 'mitten', 'ut']
   .flatMap((z) => FALLET[z].noder).find((n) => n.id === id);
 
+// Huvudbilder: pilar, svep och siffertangenter går bara mellan dessa.
+// Alla andra bilder är underbilder som nås genom att klicka i en huvudbild.
+const HUVUD = ['Diagram1', 'Ut'];
+
 // ---------------------------------------------------------------------------
 // Byggstenar
 // ---------------------------------------------------------------------------
 
 function bild(id, rubrik, tillbaka, barn) {
-  const sektion = el('section', { class: 'bild', id: id, 'aria-label': rubrik });
+  const sektion = el('section', { class: 'bild' + (HUVUD.includes(id) ? ' huvud' : ' under'), id: id, 'aria-label': rubrik });
   const h2 = el('h2', { text: rubrik });
   sektion.appendChild(h2);
   if (tillbaka) {
@@ -128,7 +134,7 @@ function utbild() {
     k.addEventListener('click', () => { valtMatt = nyckel; ritaUt(); });
     knappar.appendChild(k);
   });
-  return bild('Ut', 'Samma data, olika sätt att visa den', { id: 'Diagram1', text: 'Tillbaka till modellen' }, [
+  return bild('Ut', 'Samma data, olika sätt att visa den', null, [
     el('p', { class: 'lead', text: 'Tabellen passar den som vill läsa av exakta värden, kurvan den som vill se utvecklingen. Ingen form är bättre än den andra: olika utformning passar olika personer.' }),
     knappar,
     yta,
@@ -217,16 +223,27 @@ function till(id, skjutIn) {
   if (i < 0) i = 0;
   nu = i;
   bilder.forEach((b, n) => b.classList.toggle('visas', n === nu));
-  document.getElementById('raknare').textContent = (nu + 1) + ' av ' + bilder.length;
-  document.getElementById('bak').disabled = nu === 0;
-  document.getElementById('fram').disabled = nu === bilder.length - 1;
+  const huvud = HUVUD.indexOf(bilder[nu].id);
+  const bak = document.getElementById('bak');
+  const fram = document.getElementById('fram');
+  document.getElementById('raknare').textContent = huvud >= 0 ? (huvud + 1) + ' av ' + HUVUD.length : 'Underbild';
+  bak.disabled = huvud === 0;
+  fram.disabled = huvud < 0 || huvud === HUVUD.length - 1;
+  bak.setAttribute('aria-label', huvud >= 0 ? 'Föregående huvudbild' : 'Tillbaka');
   if (skjutIn && location.hash !== '#' + bilder[nu].id) history.pushState(null, '', '#' + bilder[nu].id);
   bilder[nu].scrollTop = 0;
 }
 
 function steg(d) {
-  const i = Math.max(0, Math.min(bilder.length - 1, nu + d));
-  if (i !== nu) till(bilder[i].id, true);
+  const huvud = HUVUD.indexOf(bilder[nu].id);
+  if (huvud < 0) {
+    // Underbild: bakåt går tillbaka dit man kom från, framåt gör ingenting.
+    const t = bilder[nu].querySelector('.tillbaka');
+    if (d < 0 && t) till(t.dataset.till, true);
+    return;
+  }
+  const i = huvud + d;
+  if (i >= 0 && i < HUVUD.length) till(HUVUD[i], true);
 }
 
 function startaBladdring() {
@@ -250,20 +267,25 @@ function startaBladdring() {
     else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); steg(-1); }
     else if (e.key === 'f' || e.key === 'F') document.getElementById('helskarm').click();
     else if (e.key === 'b' || e.key === 'B') { const t = bilder[nu].querySelector('.tillbaka'); if (t) t.click(); }
-    else if (/^[1-9]$/.test(e.key) && bilder[+e.key - 1]) till(bilder[+e.key - 1].id, true);
+    else if (/^[1-9]$/.test(e.key) && HUVUD[+e.key - 1]) till(HUVUD[+e.key - 1], true);
   });
 
-  // Svep åt vänster och höger på mobil.
+  // Svep åt vänster och höger med tummen. Hela skärmen räknas, utom en tabell som själv går att rulla i sidled.
   let sx = null; let sy = 0; let st = 0;
+  const rullbar = (nod) => {
+    const r = nod.closest && nod.closest('.rull');
+    return !!r && r.scrollWidth > r.clientWidth + 1;
+  };
   document.addEventListener('touchstart', (e) => {
-    if (e.touches.length !== 1 || e.target.closest('.rull') || document.getElementById('modalOverlay').classList.contains('show')) { sx = null; return; }
+    if (e.touches.length !== 1 || rullbar(e.target) || document.getElementById('modalOverlay').classList.contains('show')) { sx = null; return; }
     sx = e.touches[0].clientX; sy = e.touches[0].clientY; st = Date.now();
   }, { passive: true });
+  document.addEventListener('touchcancel', () => { sx = null; }, { passive: true });
   document.addEventListener('touchend', (e) => {
     if (sx === null) return;
     const t = e.changedTouches[0];
     const dx = t.clientX - sx; const dy = t.clientY - sy; sx = null;
-    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5 && Date.now() - st < 800) steg(dx < 0 ? 1 : -1);
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2 && Date.now() - st < 1000) steg(dx < 0 ? 1 : -1);
   }, { passive: true });
 }
 

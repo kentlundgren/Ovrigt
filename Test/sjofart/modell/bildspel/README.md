@@ -6,11 +6,12 @@ Bildspel av sidan [Så hanterar jag data](https://kentlundgren.github.io/Ovrigt/
 
 Bilder: Diagram 1, en ny chef, ett utomhusbad, Data ut (tabell och kurva), Diagram 3 (hela kedjan) och en bild för varje fetmarkerad ruta i Diagram 3 (Jeeves, QlikView, Planacy, Hypergene). Hyresobjekttabellen är inte med.
 
-Bläddra med pilknapparna, piltangenter eller mellanslag, siffertangenter, svep på mobil eller `#` i adressen. `B` går tillbaka, `F` ger helskärm. Ctrl+P skriver ut en bild per A4-sida.
+Två huvudbilder (Diagram 1 och Samma data, olika sätt att visa den) och sju underbilder. Pilknappar, piltangenter, mellanslag, siffertangenterna 1 och 2 och svep på mobil går bara mellan huvudbilderna. Underbilderna (en ny chef, utomhusbadet, hela kedjan med Diagram 3 och dess fyra bilder) öppnas genom att klicka i en huvudbild, och bakåt (eller svep åt höger) går tillbaka dit man kom från. `#` i adressen öppnar vilken bild som helst. `B` går tillbaka, `F` ger helskärm. Ctrl+P skriver ut en bild per A4-sida.
 
 | Fil | Innehåll |
 | --- | --- |
 | [index.html](https://kentlundgren.github.io/Ovrigt/Test/sjofart/modell/bildspel/index.html) | Bildspelet |
+| [delningsbild.png](https://kentlundgren.github.io/Ovrigt/Test/sjofart/modell/bildspel/delningsbild.png) | Bild som visas när länken delas |
 | [index.css](https://github.com/kentlundgren/Ovrigt/blob/main/Test/sjofart/modell/bildspel/index.css) | Stilar |
 | [index.js](https://github.com/kentlundgren/Ovrigt/blob/main/Test/sjofart/modell/bildspel/index.js) | Bilder och bläddring |
 

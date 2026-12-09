@@ -5,11 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Så hanterar jag data: bildspel</title>
   <!--
+    UPPDATERING 2026-12-09: huvudbilderna är Diagram 1 och Data ut; Diagram 3 är underbild till Diagram 1. Version 1.3.
+    UPPDATERING 2026-12-09: två huvudbilder och sju underbilder. Version 1.2.
+    UPPDATERING 2026-12-09: delningsbild (Open Graph), svep med tummen på mobil (hela skärmen, tydligare tröskel, tips i styrfältet). Version 1.1.
     UPPDATERING 2026-12-09: ny sida. Version 1.0.
     Bildspel (slides) som visar modellen på ../ : data in, omvandla, ut. Bilderna ritas av ../delat.js,
     samma data som sidan, så att texter och siffror inte kan glida isär.
   -->
   <meta name="description" content="Bildspel: en input-output-modell för hur jag samlar in, omvandlar och presenterar data.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="sv_SE">
+  <meta property="og:title" content="Så hanterar jag data: bildspel">
+  <meta property="og:description" content="Bildspel om hur jag samlar in, omvandlar och visar data. Bläddra med pilar eller svep.">
+  <meta property="og:url" content="https://kentlundgren.github.io/Ovrigt/Test/sjofart/modell/bildspel/">
+  <meta property="og:image" content="https://kentlundgren.github.io/Ovrigt/Test/sjofart/modell/bildspel/delningsbild.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Tre rutor: input, omvandling och output, med exempel som en ny chef, ett utomhusbad, IT-system, tabell och diagram.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Så hanterar jag data: bildspel">
+  <meta name="twitter:description" content="Bildspel om hur jag samlar in, omvandlar och visar data. Bläddra med pilar eller svep.">
+  <meta name="twitter:image" content="https://kentlundgren.github.io/Ovrigt/Test/sjofart/modell/bildspel/delningsbild.png">
   <link rel="stylesheet" href="index.css">
 </head>
 <body>
@@ -25,13 +41,14 @@
   <main id="bilder"></main>
 
   <div class="styr" role="group" aria-label="Bläddra">
+    <span class="tips" aria-hidden="true">Svep åt sidan</span>
     <button type="button" id="bak" aria-label="Föregående bild">◀</button>
     <span id="raknare" aria-live="polite"></span>
     <button type="button" id="fram" aria-label="Nästa bild">▶</button>
     <button type="button" id="helskarm" title="Helskärm (F)">Helskärm</button>
   </div>
 
-  <p class="ver">Kent Lundgren · Version 1.0 · 2026-12-09</p>
+  <p class="ver">Kent Lundgren · Version 1.3 · 2026-12-09</p>
 
   <a class="corner corner-left" href="https://github.com/kentlundgren/Ovrigt/tree/main/Test/sjofart/modell/bildspel" target="_blank" rel="noopener">{ } GitHub</a>
   <button type="button" class="corner corner-right" id="techBtn" aria-label="Tekniköversikt">&lt;/&gt; teknik</button>
@@ -52,7 +69,7 @@
         </div>
         <div class="tech-card">
           <h4>Bläddra</h4>
-          <p>Pilknappar, piltangenter och mellanslag, siffertangenter, svep åt sidan på mobil och <code>#</code> i adressen till en viss bild. Webbläsarens bakåtknapp går tillbaka till föregående bild.</p>
+          <p>Två huvudbilder: pilknappar, piltangenter, mellanslag och svep åt sidan går mellan dem. Övriga bilder är underbilder som öppnas genom att klicka i en huvudbild, och bakåt går tillbaka dit man kom från. <code>#</code> i adressen öppnar en viss bild.</p>
         </div>
       </div>
       <h3>Metoden</h3>
