@@ -1,5 +1,6 @@
 /*
  * Så hanterar jag data: in, omvandla, ut.
+ * UPPDATERING 2026-12-09: inget ändrat här utom versionen. Version 1.18.
  * UPPDATERING 2026-12-09: inget ändrat här utom versionen. Version 1.17.
  * UPPDATERING 2026-12-09: inget ändrat här utom versionen. Version 1.16.
  * UPPDATERING 2026-12-09: inget ändrat här utom versionen (teckenläget finns i delat.js). Version 1.15.

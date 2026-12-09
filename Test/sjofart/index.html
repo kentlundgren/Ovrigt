@@ -2,7 +2,7 @@
 <html lang="sv"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Sjöfarten i siffror 2021–2025</title>
-<!-- UPPDATERING 2026-12-09: version 1.16, kostnader negativa i tabeller, positiva i diagram, negativt resultat i rött -->
+<!-- UPPDATERING 2026-12-09: version 1.17, tabell 4 visar rörelseresultatet enligt årsredovisningen; kostnader negativa i tabeller, positiva i diagram -->
 <meta name="description" content="Anlöp, lotsning och resultat hos Sjöfartsverket 2021–2025 i fyra diagram.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Sjöfarten i siffror 2021–2025">
@@ -245,7 +245,7 @@ Läs resonemanget på bloggen: <a href="https://controllerutangranser.wordpress.
 <p class="kalla">Statskontoret (2023) <i>Sjöfartsverkets verksamhets- och finansieringsform</i>. 2023:3. Tillgänglig: <a href="https://www.statskontoret.se/uppdrag-och-rapporter/rapporter/2023/sjofartsverkets-verksamhets--och-finansieringsform/lasrapporten">https://www.statskontoret.se/uppdrag-och-rapporter/rapporter/2023/sjofartsverkets-verksamhets--och-finansieringsform/lasrapporten</a> (hämtad 2026-12-08). <i>(Höjningen av lotsavgiften 2022 och avgifternas effekt på överflyttning.)</i></p>
 <footer>
 <p>Siffrorna är hämtade ur angivna källor och inte kvalitetssäkrade. Index, procent och kvoter är mina egna beräkningar. Statistiken kan revideras bakåt.</p>
-<p>Kent Lundgren · Version 1.16 · 2026-12-09</p></footer>
+<p>Kent Lundgren · Version 1.17 · 2026-12-09</p></footer>
 <a class="corner cl" href="https://github.com/kentlundgren/Ovrigt/tree/main/Test/sjofart" target="_blank" rel="noopener">{ } GitHub</a><button type="button" class="corner cr" id="teknik">&lt;/&gt; teknik</button>
 <dialog id="m">
 <h2>Teknik</h2>
@@ -681,9 +681,9 @@ function tabell(d,vy){
   const extra=[];
   if(vy==='antal'&&d.id==='d1')extra.push(['Ton gods per deklarerat anlöp, last',AR.map((a,i)=>tal(d.serier[4].v[i]/d.serier[0].v[i]))],['Ton gods per debiterat anlöp, last',AR.map((a,i)=>tal(d.serier[4].v[i]/d.serier[1].v[i]))]);
   if(vy==='antal'&&d.id==='d2')extra.push(['Timmar per beställning',AR.map((a,i)=>tal(d.serier[1].v[i]/d.serier[0].v[i],2))]);
-  if(vy==='antal'&&d.id==='d4')extra.push(['Rörelseresultat',AR.map((a,i)=>d.serier[0].v[i]+d.serier[1].v[i]+d.serier[2].v[i])]);
+  if(vy==='antal'&&d.id==='d4')extra.push(['Rörelseresultat',D[2].serier[0].v.slice(),'Rörelseresultat enligt flerårsöversikten s. 86. Summan av intäkter och kostnader i tabellen kan skilja 1 mnkr på grund av avrundning.']);
   return '<div class="rull"><table><tr>'+huvud.concat(extra.map(e=>e[0])).map(h=>`<th>${h}</th>`).join('')+'</tr>'+
-    AR.map((a,i)=>`<tr><td>${a}</td>`+d.serier.map((s,k)=>`<td tabindex="0"${vy!=='antal'&&kol[k][i]<0?' class="neg"':''} data-t="Underlag: ${s.underlag.replace(/[.]$/,'')}. Värde i källan: ${tal(s.v[i])} ${s.enhet}.">${format(kol[k][i],vy,s)}</td>`).join('')+extra.map(e=>`<td data-t="Min beräkning ur värdena i källan."${typeof e[1][i]==='number'&&e[1][i]<0?' class="neg"':''}>${typeof e[1][i]==='number'?tal(e[1][i]):e[1][i]}</td>`).join('')+'</tr>').join('')+'</table></div>';
+    AR.map((a,i)=>`<tr><td>${a}</td>`+d.serier.map((s,k)=>`<td tabindex="0"${vy!=='antal'&&kol[k][i]<0?' class="neg"':''} data-t="Underlag: ${s.underlag.replace(/[.]$/,'')}. Värde i källan: ${tal(s.v[i])} ${s.enhet}.">${format(kol[k][i],vy,s)}</td>`).join('')+extra.map(e=>`<td data-t="${e[2]||'Min beräkning ur värdena i källan.'}"${typeof e[1][i]==='number'&&e[1][i]<0?' class="neg"':''}>${typeof e[1][i]==='number'?tal(e[1][i]):e[1][i]}</td>`).join('')+'</tr>').join('')+'</table></div>';
 }
 const tips=document.getElementById('tips');
 const dolj=()=>tips.style.display='none';

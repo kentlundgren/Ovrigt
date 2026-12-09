@@ -1,5 +1,6 @@
 /*
 * Delad kod och data för sidan och bildspelet: samma siffror och texter på båda ställena.
+* UPPDATERING 2026-12-09: mer verkliga påhittade tal, intäkter och kostnader avviker åt olika håll i fyra månader. Version 1.18.
 * UPPDATERING 2026-12-09: kostnader är alltid negativa tal; samma formel för alla mått. Version 1.17.
 * UPPDATERING 2026-12-09: formeltexten säger att röd text alltid betyder sämre än budget. Version 1.16.
 * UPPDATERING 2026-12-09: andra teckenläget är nu 'Minus = bättre än budget' (spegelbild av det första, samma betydelse för alla mått). Version 1.15.
@@ -303,14 +304,18 @@ const FALL = {
 // Data: Diagram 2
 // ---------------------------------------------------------------------------
 
-const BESOK = [1800, 1900, 2100, 2000, 2200, 2150];
+// Påhittade tal. Månaderna skiljer sig åt som i verkligheten:
+//   jan: både intäkter och kostnader bättre än budget   feb: båda sämre
+//   mar och maj: låg efterfrågan, färre besök och lägre intäkter, men lägre kostnader (mindre personal)
+//   apr och jun: hög efterfrågan, fler besök och högre intäkter, men högre kostnader (mer personal)
+const BESOK = [1800, 1900, 1700, 2300, 1850, 2350];
 // Kostnader skrivs alltid som negativa tal (−500 = en kostnad på 500). Då är intäkter plus kostnader lika med resultatet,
 // och utfall minus budget är negativt när utfallet är sämre, för alla mått.
 const KOSTNAD_BUDGET = [-500, -500, -500, -520, -520, -520];
-const KOSTNAD_UTFALL = [-480, -510, -545, -500, -560, -575];
+const KOSTNAD_UTFALL = [-480, -510, -485, -545, -495, -565];
 
 const INTAKT_BUDGET = [540, 540, 540, 560, 560, 560];
-const INTAKT_UTFALL = [548, 535, 530, 565, 555, 545];
+const INTAKT_UTFALL = [548, 535, 510, 600, 540, 585];
 const MANADER = ['jan', 'feb', 'mar', 'apr', 'maj', 'jun'];
 
 // Tecknet på avvikelsen. Det finns ingen enhetlig standard, så sidan låter läsaren välja mellan två lägen
@@ -415,7 +420,7 @@ const MATT = {
     etiketter: MANADER,
     // Uppslag i stället för kopior, så att siffrorna bara finns på ett ställe.
     get paneler() { return [MATT.intakt, MATT.kostnad, MATT.resultat]; },
-    fot: () => 'Påhittade tal som bara visar formen. Resultat: intäkter plus kostnader (kostnader är negativa tal). ' + formelText(MATT.samlat)
+    fot: () => 'Påhittade tal som bara visar formen. Resultat: intäkter plus kostnader. ' + formelText(MATT.samlat)
   },
   kostnad: budgetmatt({
     kort: 'Kostnader',
@@ -442,7 +447,7 @@ const MATT = {
     typ: 'resultat',
     budget: INTAKT_BUDGET.map((v, i) => v + KOSTNAD_BUDGET[i]),
     utfall: INTAKT_UTFALL.map((v, i) => v + KOSTNAD_UTFALL[i]),
-    extra: 'Resultat: intäkter plus kostnader (kostnader är negativa tal). '
+    extra: 'Resultat: intäkter plus kostnader. '
   }),
   nyckeltal: budgetmatt({
     kort: 'Kostnad per besök',

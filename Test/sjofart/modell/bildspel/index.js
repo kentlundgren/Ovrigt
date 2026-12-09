@@ -1,6 +1,7 @@
 /*
  * Bildspel: så hanterar jag data (in, omvandla, ut).
  * UPPDATERING 2026-12-09: kurvan (delat.js) visar budget, utfall och avvikelse tydligare. Version 1.7.
+ * UPPDATERING 2026-12-09: inget ändrat här utom versionen. Version 1.13.
  * UPPDATERING 2026-12-09: inget ändrat här utom versionen. Version 1.12.
  * UPPDATERING 2026-12-09: inget ändrat här utom versionen. Version 1.11.
  * UPPDATERING 2026-12-09: teckenläget Minus = bättre än budget (delat.js). Version 1.10.
