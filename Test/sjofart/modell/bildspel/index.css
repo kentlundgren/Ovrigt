@@ -1,4 +1,4 @@
-/* Bildspel: så hanterar jag data. Version 1.13, 2026-12-09. */
+/* Bildspel: så hanterar jag data. Version 1.14, 2026-12-09. */
 
 :root {
   --text: #14212e;
@@ -378,3 +378,30 @@ table.samlad tbody th[scope="row"] { font-weight: 400; background: #fff; }
 .teckenval button[data-tecken="battre"] { background: #fbe9e9; border-color: #e3aaaa; color: #14212e; }
 .teckenval button[data-tecken="samre"][aria-pressed="true"] { background: #c9e8d3; border: 2px solid #2e7d4f; color: #14212e; font-weight: 700; }
 .teckenval button[data-tecken="battre"][aria-pressed="true"] { background: #f5cccc; border: 2px solid #a12727; color: #14212e; font-weight: 700; }
+
+/* Förklaringar vid hovring, fokus och tryck */
+.term { border-bottom: 1px dotted var(--dam); cursor: help; position: relative; }
+.term::after {
+  content: attr(data-tip);
+  display: none;
+  position: absolute;
+  left: 0;
+  top: 1.6em;
+  z-index: 20;
+  width: max-content;
+  max-width: 17rem;
+  background: #14212e;
+  color: #fff;
+  font-size: .82rem;
+  line-height: 1.4;
+  padding: 6px 9px;
+  border-radius: 6px;
+}
+.term:hover::after,
+.term:focus::after,
+.term.visa::after { display: block; }
+
+/* Förklaring vid månaderna i den samlade tabellen: högerställd i högra halvan så att den inte går utanför. */
+.term.hoger::after { left: auto; right: 0; }
+table.samlad th .term { font-weight: 700; }
+table.samlad th .term::after { font-weight: 400; text-align: left; white-space: normal; }

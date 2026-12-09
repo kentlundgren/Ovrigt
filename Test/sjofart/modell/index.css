@@ -401,3 +401,8 @@ table.samlad tbody th[scope="row"] { font-weight: 400; background: #fff; }
 .teckenval button[data-tecken="battre"] { background: #fbe9e9; border-color: #e3aaaa; color: #14212e; }
 .teckenval button[data-tecken="samre"][aria-pressed="true"] { background: #c9e8d3; border: 2px solid #2e7d4f; color: #14212e; font-weight: 700; }
 .teckenval button[data-tecken="battre"][aria-pressed="true"] { background: #f5cccc; border: 2px solid #a12727; color: #14212e; font-weight: 700; }
+
+/* Förklaring vid månaderna i den samlade tabellen: högerställd i högra halvan så att den inte går utanför. */
+.term.hoger::after { left: auto; right: 0; }
+table.samlad th .term { font-weight: 700; }
+table.samlad th .term::after { font-weight: 400; text-align: left; white-space: normal; }

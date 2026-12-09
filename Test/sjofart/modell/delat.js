@@ -1,5 +1,6 @@
 /*
 * Delad kod och data för sidan och bildspelet: samma siffror och texter på båda ställena.
+* UPPDATERING 2026-12-09: samlat diagram med intäkter som linjer och kostnader som staplar (positiva belopp), resultatet under; analys per månad vid hovring på månaden i tabellen. Version 1.19.
 * UPPDATERING 2026-12-09: mer verkliga påhittade tal, intäkter och kostnader avviker åt olika håll i fyra månader. Version 1.18.
 * UPPDATERING 2026-12-09: kostnader är alltid negativa tal; samma formel för alla mått. Version 1.17.
 * UPPDATERING 2026-12-09: formeltexten säger att röd text alltid betyder sämre än budget. Version 1.16.
@@ -460,13 +461,35 @@ const MATT = {
   })
 };
 
+// Vad som hände varje månad. Talen räknas fram ur data, så att de följer det valda tecknet.
+const MANADSANALYS = [
+  'Både intäkter och kostnader blev bättre än budget.',
+  'Både intäkter och kostnader blev sämre än budget.',
+  'Låg efterfrågan: färre besök gav lägre intäkter. Mindre personal behövdes, så kostnaderna blev lägre än budget, men besparingen räckte inte.',
+  'Hög efterfrågan: fler besök gav högre intäkter. Mer personal behövdes, så kostnaderna blev högre än budget, men resultatet blev ändå bättre.',
+  'Låg efterfrågan igen: lägre intäkter, men personalen anpassades i tid. Kostnaderna sjönk mer än intäkterna, så resultatet blev bättre än budget.',
+  'Hög efterfrågan: högre intäkter, men extra personal och övertid gjorde kostnaderna betydligt högre. Resultatet blev sämre trots högre intäkter.'
+];
+
+function manadsanalys(i) {
+  const a = (m) => medTecken(avvikelse(m, i));
+  return MANADSANALYS[i] + ' Avvikelse mot budget: intäkter ' + a(MATT.intakt) + ', kostnader ' + a(MATT.kostnad) +
+    ', resultat ' + a(MATT.resultat) + ' tkr.';
+}
+
 /** Tabell för flera mått samtidigt: månaderna i kolumner, och Budget, Utfall och Avvikelse per mått. */
 function ritaSamladTabell(m) {
   const tabell = el('table', { class: 'samlad' });
   tabell.appendChild(el('caption', { text: m.titel }));
   const huvud = el('tr');
   huvud.appendChild(el('th', { scope: 'col', text: 'Månad' }));
-  m.etiketter.forEach((e) => huvud.appendChild(el('th', { scope: 'col', class: 'tal', text: e })));
+  m.etiketter.forEach((e, i) => {
+    // Hovring, fokus eller tryck på månaden visar vad som hände.
+    const t = el('span', { class: 'term' + (i >= m.etiketter.length / 2 ? ' hoger' : ''), tabindex: '0', 'data-tip': manadsanalys(i), text: e });
+    t.addEventListener('click', () => t.classList.toggle('visa'));
+    t.addEventListener('blur', () => t.classList.remove('visa'));
+    huvud.appendChild(el('th', { scope: 'col', class: 'tal' }, [t]));
+  });
   tabell.appendChild(el('thead', {}, [huvud]));
   const kropp = el('tbody');
   m.paneler.forEach((p) => {
@@ -605,7 +628,76 @@ function kurvpanel(m, g) {
   return rubrik + skala + fält + m.serier.map(linje).join('') + avvikelser + etiketter;
 }
 
+/**
+ * Samlat diagram: intäkter som linjer och kostnader som staplar, båda som positiva belopp på samma skala,
+ * och resultatet under, med noll på skalan. Tabellen har kostnaderna som negativa tal.
+ */
+function ritaSamlatDiagram(m) {
+  const ns = 'http://www.w3.org/2000/svg';
+  const B = 640, vänster = 64, höger = 16;
+  const I = MATT.intakt, K = MATT.kostnad, R = MATT.resultat;
+  const kb = K.serier[0].v.map(Math.abs);
+  const ku = K.serier[1].v.map(Math.abs);
+  const ib = I.serier[0].v;
+  const iu = I.serier[1].v;
+  const n = m.etiketter.length;
+  const x = (i) => vänster + 20 + (i * (B - vänster - höger - 40)) / (n - 1);
+  // Panel A: intäkter och kostnader
+  const aTopp = 70, aBotten = 330;
+  const max = Math.ceil((Math.max.apply(null, ib.concat(iu, kb, ku)) * 1.12) / 100) * 100;
+  const y = (v) => aBotten - (v * (aBotten - aTopp)) / max;
+  const BLA = '#1a3a5c', GRON = '#2f7d4a', ROD = '#a12727', BLAA = '#1a3a5c';
+  const farg = (m2, i) => (arSamre(m2, i) ? ROD : BLAA);
+  const etikett = (xx, yy, text, f) => '<text x="' + xx + '" y="' + yy + '" text-anchor="middle" font-size="13" font-weight="700" fill="' + f +
+    '" stroke="#fff" stroke-width="4" paint-order="stroke">' + text + '</text>';
+  let o = '';
+  // Färgförklaring, två rader
+  const linjeTecken = (xx, yy, f, streck) => '<line x1="' + xx + '" x2="' + (xx + 28) + '" y1="' + yy + '" y2="' + yy + '" stroke="' + f + '" stroke-width="3"' + (streck ? ' stroke-dasharray="7 5"' : '') + '/>';
+  const text = (xx, yy, t) => '<text x="' + xx + '" y="' + (yy + 5) + '" font-size="13" fill="#14212e">' + t + '</text>';
+  o += linjeTecken(vänster, 14, BLA, true) + text(vänster + 34, 14, 'Intäkter, budget');
+  o += linjeTecken(vänster + 150, 14, GRON, false) + text(vänster + 184, 14, 'Intäkter, utfall');
+  o += '<rect x="' + (vänster + 300) + '" y="6" width="14" height="16" fill="#fff" stroke="#8a96a3" stroke-dasharray="3 2"/>' + text(vänster + 320, 14, 'Kostnader, budget');
+  o += '<rect x="' + (vänster + 440) + '" y="6" width="14" height="16" fill="#f6c3a8"/>' + text(vänster + 460, 14, 'Kostnader, utfall');
+  o += '<rect x="' + vänster + '" y="32" width="22" height="12" rx="2" fill="#d9534f" fill-opacity="0.35"/>' + text(vänster + 28, 38, 'Sämre än budget (röd text)');
+  o += '<rect x="' + (vänster + 230) + '" y="32" width="22" height="12" rx="2" fill="#5b8fd0" fill-opacity="0.35"/>' + text(vänster + 258, 38, 'Bättre än budget');
+  // Skala och rubrik
+  for (let g = 0; g <= max; g += 100) {
+    o += '<line x1="' + vänster + '" x2="' + (B - höger) + '" y1="' + y(g) + '" y2="' + y(g) + '" stroke="' + (g ? '#e1e7ee' : '#8a96a3') + '"/>';
+    if (g % 200 === 0) o += '<text x="' + (vänster - 6) + '" y="' + (y(g) + 4) + '" text-anchor="end" font-size="13" fill="#52606d">' + tal(g) + '</text>';
+  }
+  o += '<text x="' + vänster + '" y="' + (aTopp - 8) + '" font-size="15" font-weight="700" fill="#1a3a5c">Intäkter (linjer) och kostnader (staplar)</text>';
+  // Staplar för kostnaderna, med kostnadsavvikelsen nere i staplarna
+  for (let i = 0; i < n; i++) {
+    o += '<rect x="' + (x(i) - 17) + '" y="' + y(kb[i]) + '" width="16" height="' + (y(0) - y(kb[i])) + '" fill="#fff" stroke="#8a96a3" stroke-dasharray="3 2"/>';
+    o += '<rect x="' + (x(i) + 1) + '" y="' + y(ku[i]) + '" width="16" height="' + (y(0) - y(ku[i])) + '" fill="#f6c3a8"/>';
+    o += etikett(x(i), y(0) - 12, medTecken(avvikelse(K, i)), farg(K, i));
+  }
+  // Linjer för intäkterna, med intäktsavvikelsen ovanför
+  const linje = (v, f, streck) => '<polyline fill="none" stroke="' + f + '" stroke-width="3"' + (streck ? ' stroke-dasharray="7 5"' : '') +
+    ' points="' + v.map((d, i) => x(i) + ',' + y(d)).join(' ') + '"/>' +
+    v.map((d, i) => '<circle cx="' + x(i) + '" cy="' + y(d) + '" r="4" fill="' + (streck ? '#fff' : f) + '" stroke="' + f + '" stroke-width="2"/>').join('');
+  o += linje(ib, BLA, true) + linje(iu, GRON, false);
+  for (let i = 0; i < n; i++) o += etikett(x(i), Math.min(y(ib[i]), y(iu[i])) - 10, medTecken(avvikelse(I, i)), farg(I, i));
+  // Panel B: resultatet
+  const H = 520;
+  o += kurvpanel(R, { B: B, vänster: vänster, höger: höger, y0: 350, h: 170, innerTopp: 30, innerBotten: 30, rubrik: 'Resultat', xetiketter: true });
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('class', 'linje samlad');
+  svg.setAttribute('role', 'img');
+  svg.setAttribute('aria-label', 'Diagram: intäkter som linjer, kostnader som staplar och resultatet under, påhittade tal.');
+  svg.setAttribute('viewBox', '0 0 ' + B + ' ' + H);
+  svg.innerHTML = o;
+  const ruta = el('div');
+  ruta.appendChild(svg);
+  ruta.appendChild(el('p', { class: 'forkl', text:
+    'Intäkterna är linjer och kostnaderna staplar, båda som positiva belopp på samma skala. Streckad linje och ofylld stapel: budget. ' +
+    'Heldragen linje och fylld stapel: utfall. Talen vid linjerna och i staplarna är avvikelsen mot budget. Resultatet står under, med noll på skalan. ' +
+    'I tabellen står kostnaderna som negativa tal. ' + formelText(m) }));
+  return ruta;
+}
+
 function ritaKurva(m) {
+  if (m.paneler) return ritaSamlatDiagram(m);
   const ns = 'http://www.w3.org/2000/svg';
   const B = 640, vänster = 64, höger = 16;
   const svg = document.createElementNS(ns, 'svg');
