@@ -2,7 +2,7 @@
 <html lang="sv"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Sjöfarten i siffror 2021–2025</title>
-<!-- UPPDATERING 2026-12-09: version 1.13, avgifterna och klimatkompensationen, svepning och mobil layout i bildspelet -->
+<!-- UPPDATERING 2026-12-09: version 1.14, avgifterna och klimatkompensationen, svepning och mobil layout i bildspelet -->
 <meta name="description" content="Anlöp, lotsning och resultat hos Sjöfartsverket 2021–2025 i fyra diagram.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Sjöfarten i siffror 2021–2025">
@@ -35,7 +35,8 @@ dialog{max-width:30rem}
 <nav class="site-nav"><a href="../../index.html">{ O } Ovrigt</a> / <a href="../index.html">Test</a> / Sjöfarten i siffror</nav>
 <h1>Sj<span onclick="location.href='on/'">ö</span>farten i siffror 2021–2025</h1>
 <p>Jag är nyfiken på svensk sjöfart. Hur har trafiken, lotsningen och ekonomin förändrats, och vad kan förklara det? Växla mellan diagram och tabell, och peka på ett diagram, en punkt eller en siffra för att se underlaget.</p>
-<p><a href="nyckeltal/">Räkna själv: avgift och gods per anlöp och rörelsemarginal</a><br>
+<p><a href="modell/">Tankemodellen bakom sidan: hur jag samlar in, omvandlar och presenterar data (data in, omvandla, ut)</a><br>
+<a href="nyckeltal/">Räkna själv: avgift och gods per anlöp och rörelsemarginal</a><br>
 <a href="bildspel/">Visa diagram 1–4 som bildspel</a><br>
 Läs resonemanget på bloggen: <a href="https://controllerutangranser.wordpress.com/2026/12/08/vad-kostar-ett-anlop-och-vem-ska-betala/">Vad kostar ett anlöp, och vem ska betala?</a></p>
 <section id="anlop_diagram1">
@@ -50,6 +51,7 @@ Läs resonemanget på bloggen: <a href="https://controllerutangranser.wordpress.
 <div class="yta">
 </div>
 <p class="underlag">Underlag: Tabell 1 på s. 34 i årsredovisningen (anlöp, kolumnerna Dekl. och Deb.) och Tabell 2 på s. 35 i samma rapport (gods). Tabellerna är omgjorda till diagram; index och procent är mina beräkningar.</p>
+<p class="modell">Deklarerade och debiterade anlöp är data in, och linjerna är samma siffror efter omvandling. Samma data kan också visas som tabell och som kurva bredvid varandra: <a href="modell/#Diagram2">Diagram 2 i tankemodellen</a>.</p>
 <p>Lastfartygens <span class="term" tabindex="0" data-t="Deklarerade anlöp: alla anlöp som anmälts till Sjöfartsverket. Heldragen linje = hela trafiken.">deklarerade</span> <span class="term" tabindex="0" data-t="Anlöp: ett fartygs besök i en hamn.">anlöp</span> har minskat med 19 procent sedan 2021 och de <span class="term" tabindex="0" data-t="Debiterade anlöp: de anlöp som faktiskt får farledsavgift. Streckad linje = bara en del av trafiken.">debiterade</span> med 8 procent, medan godset har minskat med 3 procent. Mer gods per anlöp, alltså, men hur mycket mer beror på vilket mått man väljer.</p>
 <h3>Så läser du linjerna</h3>
 <p>Heldragen linje och fylld punkt är <span class="term" tabindex="0" data-t="Deklarerade anlöp: alla anlöp som anmälts till Sjöfartsverket. Heldragen linje = hela trafiken.">deklarerade</span> <span class="term" tabindex="0" data-t="Anlöp: ett fartygs besök i en hamn.">anlöp</span>, hela trafiken som anmälts. Streckad linje och ihålig punkt är <span class="term" tabindex="0" data-t="Debiterade anlöp: de anlöp som faktiskt får farledsavgift. Streckad linje = bara en del av trafiken.">debiterade</span> anlöp, bara den del som får avgift. 2025 <span class="term" tabindex="0" data-t="Debiterade anlöp: de anlöp som faktiskt får farledsavgift. Streckad linje = bara en del av trafiken.">debiterades</span> 72 procent av lastfartygens anlöp men 9 procent av passagerarfartygens.</p>
@@ -243,11 +245,12 @@ Läs resonemanget på bloggen: <a href="https://controllerutangranser.wordpress.
 <p class="kalla">Statskontoret (2023) <i>Sjöfartsverkets verksamhets- och finansieringsform</i>. 2023:3. Tillgänglig: <a href="https://www.statskontoret.se/uppdrag-och-rapporter/rapporter/2023/sjofartsverkets-verksamhets--och-finansieringsform/lasrapporten">https://www.statskontoret.se/uppdrag-och-rapporter/rapporter/2023/sjofartsverkets-verksamhets--och-finansieringsform/lasrapporten</a> (hämtad 2026-12-08). <i>(Höjningen av lotsavgiften 2022 och avgifternas effekt på överflyttning.)</i></p>
 <footer>
 <p>Siffrorna är hämtade ur angivna källor och inte kvalitetssäkrade. Index, procent och kvoter är mina egna beräkningar. Statistiken kan revideras bakåt.</p>
-<p>Kent Lundgren · Version 1.13 · 2026-12-09</p></footer>
+<p>Kent Lundgren · Version 1.14 · 2026-12-09</p></footer>
 <a class="corner cl" href="https://github.com/kentlundgren/Ovrigt/tree/main/Test/sjofart" target="_blank" rel="noopener">{ } GitHub</a><button type="button" class="corner cr" id="teknik">&lt;/&gt; teknik</button>
 <dialog id="m">
 <h2>Teknik</h2>
 <p>En fristående HTML-fil. JavaScript ritar diagrammen (SVG) och tabellerna ur samma datauppsättning, så att de visar samma värden. Inga externa bibliotek.</p>
+<p>Sidan följer en enkel modell: data in, omvandling, data ut. Se <a href="modell/">tankemodellen</a>.</p>
 <form method="dialog"><button>Stäng</button></form>
 </dialog>
 <div id="tips" role="tooltip">
