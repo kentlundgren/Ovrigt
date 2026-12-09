@@ -1,5 +1,6 @@
 /*
  * Så hanterar jag data: in, omvandla, ut.
+ * UPPDATERING 2026-12-09: direktlänk till varje rubrik, diagram och tabell: klick på rubriken kopierar adressen och visar # vid hovring. Version 1.3.
  * UPPDATERING 2026-12-09: pilar mellan stegen, etiketterna Input, Omvandling och Output, siffror i oordning in och i ordning i mitten. Version 1.2.
  * UPPDATERING 2026-12-09: tabell som bild och som exempel i Data ut, och Diagram 2 visar tabell och kurva bredvid varandra. Version 1.1.
  * UPPDATERING 2026-12-09: ny sida. Version 1.0.
@@ -610,6 +611,58 @@ function startaModal() {
 }
 
 // ---------------------------------------------------------------------------
+// Direktlänkar: klick på en rubrik, ett diagram- eller tabellnamn kopierar länken
+// ---------------------------------------------------------------------------
+
+function visaMeddelande(text) {
+  let ruta = document.getElementById('ankarMeddelande');
+  if (!ruta) {
+    ruta = el('div', { id: 'ankarMeddelande', class: 'ankarmeddelande', role: 'status', 'aria-live': 'polite' });
+    document.body.appendChild(ruta);
+  }
+  ruta.textContent = text;
+  ruta.classList.add('show');
+  clearTimeout(visaMeddelande.timer);
+  visaMeddelande.timer = setTimeout(() => ruta.classList.remove('show'), 3500);
+}
+
+function kopieraAdress(adress) {
+  if (navigator.clipboard && window.isSecureContext) {
+    return navigator.clipboard.writeText(adress).then(() => true, () => false);
+  }
+  return Promise.resolve(false);
+}
+
+function startaAnkare() {
+  const mal = document.querySelectorAll('h1[id], h2[id], h3[id], caption[id], figcaption[id]');
+  mal.forEach((nod) => {
+    if (nod.closest('.modal')) return;
+    const id = nod.id;
+    const namn = nod.textContent.trim();
+    const lankNod = el('a', {
+      class: 'ankarlank', href: '#' + id,
+      'aria-label': 'Direktlänk till ' + namn, title: 'Kopiera direktlänk'
+    });
+    lankNod.textContent = '#';
+    nod.appendChild(lankNod);
+    nod.classList.add('harankare');
+    const valj = (handelse) => {
+      handelse.preventDefault();
+      history.replaceState(null, '', '#' + id);
+      const adress = location.href;
+      kopieraAdress(adress).then((ok) => {
+        visaMeddelande(ok ? 'Direktlänk kopierad: ' + adress : 'Direktlänk (kopiera från adressfältet): ' + adress);
+      });
+    };
+    lankNod.addEventListener('click', valj);
+    nod.addEventListener('click', (handelse) => {
+      if (handelse.target.closest('a, button, input, select')) return;
+      valj(handelse);
+    });
+  });
+}
+
+// ---------------------------------------------------------------------------
 // Start
 // ---------------------------------------------------------------------------
 
@@ -625,3 +678,4 @@ ritaPresentation();
 ritaMappning();
 startaForklaringar();
 startaModal();
+startaAnkare();
