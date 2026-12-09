@@ -1,4 +1,4 @@
-/* Så hanterar jag data: in, omvandla, ut. Version 1.0, 2026-12-09. */
+/* Så hanterar jag data: in, omvandla, ut. Version 1.1, 2026-12-09. */
 
 :root {
   --text: #14212e;
@@ -217,6 +217,10 @@ svg.linje { width: 100%; height: auto; max-height: 320px; }
 .kallor li { padding-left: 1.5rem; text-indent: -1.5rem; margin: 8px 0; }
 a { overflow-wrap: anywhere; }
 .rull { overflow-x: auto; }
+.bada { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+.bildruta { margin: 10px 0 0; }
+.bildruta img { max-width: 100%; height: auto; border: 1px solid var(--kant); border-radius: 8px; background: #fff; }
+.bildruta figcaption { font-size: .82rem; color: var(--dam); margin-top: 4px; }
 .not { font-size: .85rem; color: var(--dam); }
 
 details summary { cursor: pointer; }
@@ -283,6 +287,7 @@ footer { margin-top: 30px; text-align: center; }
   .modell { grid-template-columns: 1fr; }
   .pil { display: block; }
   .tech-grid { grid-template-columns: 1fr; }
+  .bada { grid-template-columns: 1fr; }
   th, td { padding: 5px 6px; font-size: .88rem; }
 }
 

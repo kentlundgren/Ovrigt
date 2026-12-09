@@ -1,5 +1,6 @@
 /*
  * Så hanterar jag data: in, omvandla, ut.
+ * UPPDATERING 2026-12-09: tabell som bild och som exempel i Data ut, och Diagram 2 visar tabell och kurva bredvid varandra. Version 1.1.
  * UPPDATERING 2026-12-09: ny sida. Version 1.0.
  */
 
@@ -237,13 +238,31 @@ const FALL = {
     },
     ut: {
       rubrik: 'Data ut: jag anpassar den till målgruppen',
-      under: 'Samma siffror som sida, bildspel och räkneverktyg.',
+      under: 'Samma siffror som tabell, diagram, bildspel och räkneverktyg.',
       noder: [
+        {
+          id: 'tabellsjo',
+          namn: 'Tabell',
+          rubrik: 'Samma siffror som tabell',
+          punkter: [
+            'En tabell passar den som vill läsa av exakta värden, rad för rad och år för år.',
+            'Här är anlöpen ur Diagram 2 som tabell, med andelen debiterade i sista kolumnen.',
+            'Ett diagram av samma siffror passar den som vill se utvecklingen. Ingen av dem är bättre, olika utformning passar olika personer.'
+          ],
+          bild: {
+            src: 'tabell_anlop.png',
+            alt: 'Tabell över lastfartygens deklarerade och debiterade anlöp 2021 till 2025 och andelen debiterade.',
+            text: 'Tabellen som bild. Källa: Sjöfartsverket (2026), Tabell 1, s. 34. Andelen är min beräkning.'
+          },
+          hopp: { text: 'Se tabell och kurva bredvid varandra i Diagram 2', href: '#Diagram2' },
+          varning: 'Siffrorna är hämtade ur källan och inte kvalitetssäkrade. Kontrollera mot källan.'
+        },
         {
           id: 'diagram',
           namn: 'Diagram över tid',
           rubrik: 'Fyra diagram 2021–2025',
           punkter: [
+            'Ett diagram visar utvecklingen över tid. Siffrorna är samma som i tabellen.',
             'Anlöpen minskar mer än godset: deklarerade anlöp −19 %, debiterade −8 % och gods −3 % för lastfartyg mellan 2021 och 2025.',
             'Lotsbeställningar −7,1 % mot 2024.'
           ],
@@ -358,8 +377,9 @@ let aktivtFall = 'mitt';
 function piktogram(typ) {
   const ns = 'http://www.w3.org/2000/svg';
   const svg = document.createElementNS(ns, 'svg');
-  svg.setAttribute('viewBox', '0 0 64 40');
-  svg.setAttribute('width', '64');
+  const bred = typ === 'ut' ? 100 : 64;
+  svg.setAttribute('viewBox', '0 0 ' + bred + ' 40');
+  svg.setAttribute('width', String(bred));
   svg.setAttribute('height', '40');
   svg.setAttribute('class', 'piktogram');
   svg.setAttribute('aria-hidden', 'true');
@@ -368,8 +388,10 @@ function piktogram(typ) {
         '<path d="M40 14l14 6-14 6z" fill="#1a3a5c"/>',
     mitten: '<rect x="8" y="6" width="48" height="28" rx="4" fill="none" stroke="#1a3a5c" stroke-width="3"/>' +
             '<path d="M14 14h28M14 20h34M14 26h24" stroke="#1a3a5c" stroke-width="2.5" stroke-linecap="round"/>',
-    ut: '<path d="M6 6v28h52" fill="none" stroke="#1a3a5c" stroke-width="3"/>' +
-        '<path d="M12 26l12-10 10 6 16-14" fill="none" stroke="#2f7d4a" stroke-width="3" stroke-linecap="round"/>'
+    ut: '<rect x="4" y="6" width="38" height="28" rx="3" fill="none" stroke="#1a3a5c" stroke-width="2.5"/>' +
+        '<path d="M4 15h38M4 24.5h38M17 6v28M30 6v28" fill="none" stroke="#1a3a5c" stroke-width="2"/>' +
+        '<path d="M56 6v28h40" fill="none" stroke="#1a3a5c" stroke-width="3"/>' +
+        '<path d="M60 26l10-10 8 6 14-14" fill="none" stroke="#2f7d4a" stroke-width="3" stroke-linecap="round"/>'
   };
   svg.innerHTML = former[typ];
   return svg;
@@ -414,6 +436,12 @@ function visaNod(nod, knapp) {
   const lista = el('ul');
   nod.punkter.forEach((p) => lista.appendChild(el('li', { text: p })));
   detalj.appendChild(lista);
+  if (nod.bild) {
+    detalj.appendChild(el('figure', { class: 'bildruta' }, [
+      el('img', { src: nod.bild.src, alt: nod.bild.alt }),
+      el('figcaption', { text: nod.bild.text })
+    ]));
+  }
   if (nod.lanka) {
     detalj.appendChild(el('p', { class: 'markering' }, [lank(nod.lanka.text, nod.lanka.href)]));
   }
@@ -436,7 +464,7 @@ function valjFall(nyckel) {
 // Diagram 2: samma data som tabell och som kurva
 // ---------------------------------------------------------------------------
 
-let presentation = 'tabell';
+let presentation = 'bada';
 
 function ritaTabell(m) {
   const tabell = el('table');
@@ -504,9 +532,14 @@ function ritaPresentation() {
   const m = MATT[document.getElementById('matt').value];
   const yta = document.getElementById('presentation');
   yta.textContent = '';
-  yta.appendChild(presentation === 'tabell' ? ritaTabell(m) : ritaKurva(m));
+  if (presentation === 'bada') {
+    yta.appendChild(el('div', { class: 'bada' }, [ritaTabell(m), ritaKurva(m)]));
+  } else {
+    yta.appendChild(presentation === 'tabell' ? ritaTabell(m) : ritaKurva(m));
+  }
   document.getElementById('visaTabell').setAttribute('aria-pressed', String(presentation === 'tabell'));
   document.getElementById('visaKurva').setAttribute('aria-pressed', String(presentation === 'kurva'));
+  document.getElementById('visaBada').setAttribute('aria-pressed', String(presentation === 'bada'));
 }
 
 // ---------------------------------------------------------------------------
@@ -570,6 +603,7 @@ document.getElementById('fallMitt').addEventListener('click', () => valjFall('mi
 document.getElementById('fallSjo').addEventListener('click', () => valjFall('sjo'));
 document.getElementById('visaTabell').addEventListener('click', () => { presentation = 'tabell'; ritaPresentation(); });
 document.getElementById('visaKurva').addEventListener('click', () => { presentation = 'kurva'; ritaPresentation(); });
+document.getElementById('visaBada').addEventListener('click', () => { presentation = 'bada'; ritaPresentation(); });
 document.getElementById('matt').addEventListener('change', ritaPresentation);
 
 ritaModell();

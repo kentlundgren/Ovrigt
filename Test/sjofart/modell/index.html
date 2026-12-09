@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <!--
   Så hanterar jag data: in, omvandla, ut (klickbar modell).
+  UPPDATERING 2026-12-09: tabell som bild och som exempel i Data ut, tabell och kurva bredvid varandra i Diagram 2. Version 1.1.
   UPPDATERING 2026-12-09: ny sida. Version 1.0.
 -->
 <html lang="sv">
@@ -62,7 +63,8 @@
     <section>
       <h2 id="Ut">Samma data, olika sätt att visa den</h2>
       <p>
-        <a href="#Diagram2">Diagram 2</a> visar samma siffror som en tabell och som en kurva. I ett budgetexempel visar tabellen
+        <a href="#Diagram2">Diagram 2</a> visar samma siffror som en tabell och som en kurva, bredvid varandra. Det ena är inte bättre än det andra:
+        tabellen passar den som vill läsa av exakta värden, kurvan den som vill se utvecklingen, och olika utformning passar olika personer. I ett budgetexempel visar tabellen
         <span class="term" tabindex="0" data-tip="Budget: det som planerats för perioden.">budget</span>,
         <span class="term" tabindex="0" data-tip="Utfall: det som faktiskt hänt, bokfört eller mätt.">utfall</span> och
         <span class="term" tabindex="0" data-tip="Avvikelse: utfall minus budget. Positivt tal betyder att utfallet ligger över budget.">avvikelse</span>.
@@ -72,8 +74,9 @@
       <figure>
         <figcaption id="Diagram2"><strong>Diagram 2.</strong> Samma data som tabell och som kurva</figcaption>
         <div class="val" role="group" aria-label="Välj presentation">
-          <button type="button" id="visaTabell" aria-pressed="true">Tabell</button>
-          <button type="button" id="visaKurva" aria-pressed="false">Kurva</button>
+          <button type="button" id="visaBada" aria-pressed="true">Tabell och kurva bredvid varandra</button>
+          <button type="button" id="visaTabell" aria-pressed="false">Bara tabell</button>
+          <button type="button" id="visaKurva" aria-pressed="false">Bara kurva</button>
           <label class="nyckel">Mått:
             <select id="matt">
               <option value="anlop">Verkliga siffror: lastfartygens anlöp 2021–2025</option>
@@ -143,7 +146,7 @@
   </main>
 
   <footer>
-    <p class="versionsrad">Kent Lundgren · Version 1.0 · 2026-12-09</p>
+    <p class="versionsrad">Kent Lundgren · Version 1.1 · 2026-12-09</p>
   </footer>
 
   <a class="corner corner-left" href="https://github.com/kentlundgren/Ovrigt/tree/main/Test/sjofart/modell" target="_blank" rel="noopener">{ } GitHub</a>
