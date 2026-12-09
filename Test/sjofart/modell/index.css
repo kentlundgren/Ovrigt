@@ -1,4 +1,4 @@
-/* Så hanterar jag data: in, omvandla, ut. Version 1.1, 2026-12-09. */
+/* Så hanterar jag data: in, omvandla, ut. Version 1.2, 2026-12-09. */
 
 :root {
   --text: #14212e;
@@ -82,8 +82,8 @@ a { color: #0b5cad; }
 /* Diagram 1: modellen */
 .modell {
   display: grid;
-  grid-template-columns: 1fr 1.15fr 1fr;
-  gap: 10px;
+  grid-template-columns: 1fr auto 1.15fr auto 1fr;
+  gap: 6px;
   align-items: stretch;
   position: relative;
 }
@@ -123,11 +123,22 @@ a { color: #0b5cad; }
 }
 
 .pil {
-  display: none;
+  align-self: center;
   text-align: center;
-  color: var(--dam);
-  font-size: 1.4rem;
+  color: var(--bla);
+  font-size: 2.6rem;
+  font-weight: 700;
   line-height: 1;
+}
+.pil::before { content: '➜'; }
+.etikett {
+  margin: 0 0 4px;
+  text-align: center;
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--bla);
 }
 
 /* Detaljruta */
@@ -285,7 +296,8 @@ footer { margin-top: 30px; text-align: center; }
   body { padding: 12px 12px 90px; }
   h1 { font-size: 1.4rem; }
   .modell { grid-template-columns: 1fr; }
-  .pil { display: block; }
+  .pil::before { content: '⬇'; }
+  .pil { font-size: 2rem; }
   .tech-grid { grid-template-columns: 1fr; }
   .bada { grid-template-columns: 1fr; }
   th, td { padding: 5px 6px; font-size: .88rem; }

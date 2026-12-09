@@ -1,5 +1,6 @@
 /*
  * Så hanterar jag data: in, omvandla, ut.
+ * UPPDATERING 2026-12-09: pilar mellan stegen, etiketterna Input, Omvandling och Output, siffror i oordning in och i ordning i mitten. Version 1.2.
  * UPPDATERING 2026-12-09: tabell som bild och som exempel i Data ut, och Diagram 2 visar tabell och kurva bredvid varandra. Version 1.1.
  * UPPDATERING 2026-12-09: ny sida. Version 1.0.
  */
@@ -377,21 +378,32 @@ let aktivtFall = 'mitt';
 function piktogram(typ) {
   const ns = 'http://www.w3.org/2000/svg';
   const svg = document.createElementNS(ns, 'svg');
-  const bred = typ === 'ut' ? 100 : 64;
-  svg.setAttribute('viewBox', '0 0 ' + bred + ' 40');
-  svg.setAttribute('width', String(bred));
-  svg.setAttribute('height', '40');
+  svg.setAttribute('viewBox', '0 0 120 56');
+  svg.setAttribute('width', '120');
+  svg.setAttribute('height', '56');
   svg.setAttribute('class', 'piktogram');
   svg.setAttribute('aria-hidden', 'true');
+  // Data in: siffror i oordning, olika storlek, vinkel och plats.
+  const spridda = [
+    ['2', 8, 20, -18, 15], ['3', 30, 46, 12, 12], ['7', 52, 16, 25, 17], ['29', 66, 44, -8, 14],
+    ['410', 84, 26, 10, 13], ['8', 108, 50, -22, 16], ['1,4', 12, 42, 30, 11], ['92', 100, 10, -12, 12],
+    ['5', 44, 30, -30, 13], ['17', 90, 44, 20, 10]
+  ];
+  const oordning = spridda.map((t) =>
+    '<text x="' + t[1] + '" y="' + t[2] + '" font-size="' + t[4] + '" font-weight="600" fill="#1a3a5c" ' +
+    'transform="rotate(' + t[3] + ' ' + t[1] + ' ' + t[2] + ')">' + t[0] + '</text>').join('');
+  // Omvandling: samma sorts siffror, nu rakt i kolumner med en summalinje.
+  const rader = [['2', '3', '7'], ['8', '17', '29'], ['5', '92', '410']];
+  const ordning = rader.map((r, ri) => r.map((v, ci) =>
+    '<text x="' + (36 + ci * 32) + '" y="' + (14 + ri * 14) + '" font-size="12" font-weight="600" fill="#1a3a5c" text-anchor="end">' + v + '</text>').join('')).join('') +
+    '<path d="M10 49h100" stroke="#1a3a5c" stroke-width="2.5" stroke-linecap="round"/>';
   const former = {
-    in: '<path d="M4 8h30M4 20h22M4 32h30" stroke="#1a3a5c" stroke-width="3" stroke-linecap="round"/>' +
-        '<path d="M40 14l14 6-14 6z" fill="#1a3a5c"/>',
-    mitten: '<rect x="8" y="6" width="48" height="28" rx="4" fill="none" stroke="#1a3a5c" stroke-width="3"/>' +
-            '<path d="M14 14h28M14 20h34M14 26h24" stroke="#1a3a5c" stroke-width="2.5" stroke-linecap="round"/>',
-    ut: '<rect x="4" y="6" width="38" height="28" rx="3" fill="none" stroke="#1a3a5c" stroke-width="2.5"/>' +
-        '<path d="M4 15h38M4 24.5h38M17 6v28M30 6v28" fill="none" stroke="#1a3a5c" stroke-width="2"/>' +
-        '<path d="M56 6v28h40" fill="none" stroke="#1a3a5c" stroke-width="3"/>' +
-        '<path d="M60 26l10-10 8 6 14-14" fill="none" stroke="#2f7d4a" stroke-width="3" stroke-linecap="round"/>'
+    in: oordning,
+    mitten: ordning,
+    ut: '<rect x="4" y="8" width="48" height="40" rx="3" fill="none" stroke="#1a3a5c" stroke-width="2.5"/>' +
+        '<path d="M4 21h48M4 34.5h48M20 8v40M36 8v40" fill="none" stroke="#1a3a5c" stroke-width="2"/>' +
+        '<path d="M66 8v40h50" fill="none" stroke="#1a3a5c" stroke-width="3"/>' +
+        '<path d="M72 38l14-14 10 8 18-20" fill="none" stroke="#2f7d4a" stroke-width="3.5" stroke-linecap="round"/>'
   };
   svg.innerHTML = former[typ];
   return svg;
@@ -399,6 +411,8 @@ function piktogram(typ) {
 
 function byggZon(klass, nyckel, zon) {
   const sektion = el('section', { class: 'zon ' + klass, 'aria-labelledby': 'zon_' + nyckel });
+  const etikett = { in: '1  Input', mitten: '2  Omvandling', ut: '3  Output' }[nyckel];
+  sektion.appendChild(el('p', { class: 'etikett', text: etikett }));
   sektion.appendChild(piktogram(nyckel));
   sektion.appendChild(el('h3', { id: 'zon_' + nyckel, text: zon.rubrik }));
   sektion.appendChild(el('p', { class: 'undertext', text: zon.under }));
@@ -415,9 +429,9 @@ function ritaModell() {
   const yta = document.getElementById('modell');
   yta.textContent = '';
   yta.appendChild(byggZon('', 'in', fall.in));
-  yta.appendChild(el('div', { class: 'pil', 'aria-hidden': 'true', text: '↓' }));
+  yta.appendChild(el('div', { class: 'pil', 'aria-hidden': 'true' }));
   yta.appendChild(byggZon('mitten', 'mitten', fall.mitten));
-  yta.appendChild(el('div', { class: 'pil', 'aria-hidden': 'true', text: '↓' }));
+  yta.appendChild(el('div', { class: 'pil', 'aria-hidden': 'true' }));
   yta.appendChild(byggZon('', 'ut', fall.ut));
   const detalj = document.getElementById('detalj');
   detalj.textContent = '';
