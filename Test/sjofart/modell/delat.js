@@ -1,5 +1,6 @@
 /*
 * Delad kod och data för sidan och bildspelet: samma siffror och texter på båda ställena.
+* UPPDATERING 2026-12-09: kostnader är alltid negativa tal; samma formel för alla mått. Version 1.17.
 * UPPDATERING 2026-12-09: formeltexten säger att röd text alltid betyder sämre än budget. Version 1.16.
 * UPPDATERING 2026-12-09: andra teckenläget är nu 'Minus = bättre än budget' (spegelbild av det första, samma betydelse för alla mått). Version 1.15.
 * UPPDATERING 2026-12-09: samlat mått med intäkter, kostnader och resultat i samma bild och tabell. Version 1.14.
@@ -303,32 +304,30 @@ const FALL = {
 // ---------------------------------------------------------------------------
 
 const BESOK = [1800, 1900, 2100, 2000, 2200, 2150];
-const KOSTNAD_BUDGET = [500, 500, 500, 520, 520, 520];
-const KOSTNAD_UTFALL = [480, 510, 545, 500, 560, 575];
+// Kostnader skrivs alltid som negativa tal (−500 = en kostnad på 500). Då är intäkter plus kostnader lika med resultatet,
+// och utfall minus budget är negativt när utfallet är sämre, för alla mått.
+const KOSTNAD_BUDGET = [-500, -500, -500, -520, -520, -520];
+const KOSTNAD_UTFALL = [-480, -510, -545, -500, -560, -575];
 
 const INTAKT_BUDGET = [540, 540, 540, 560, 560, 560];
 const INTAKT_UTFALL = [548, 535, 530, 565, 555, 545];
 const MANADER = ['jan', 'feb', 'mar', 'apr', 'maj', 'jun'];
 
 // Tecknet på avvikelsen. Det finns ingen enhetlig standard, så sidan låter läsaren välja mellan två lägen
-// som är varandras spegelbild. I båda betyder tecknet samma sak för alla mått:
-//   'samre':  minus betyder sämre än budget (kostnader: budget minus utfall, intäkter och resultat: utfall minus budget)
-//   'battre': minus betyder bättre än budget (kostnader: utfall minus budget, intäkter och resultat: budget minus utfall)
+// som är varandras spegelbild. Kostnader är negativa tal, så samma formel gäller alla mått:
+//   'samre':  avvikelse = utfall − budget. Minus betyder sämre än budget.
+//   'battre': avvikelse = budget − utfall. Minus betyder bättre än budget.
 let TECKEN = 'samre';
 
 /** Avvikelsens värde för punkt i, med det valda tecknet. */
 function avvikelse(m, i) {
   const rå = m.serier[1].v[i] - m.serier[0].v[i];
-  const minusArSamre = TECKEN === 'samre';
-  // Högre kostnad är sämre. För intäkter och resultat är lägre sämre.
-  const hogreArSamre = m.typ === 'kostnad';
-  return hogreArSamre === minusArSamre ? -rå : rå;
+  return TECKEN === 'samre' ? rå : -rå;
 }
 
-/** Är utfallet sämre än budget? Högre kostnad är sämre, lägre intäkt och lägre resultat är sämre. */
+/** Är utfallet sämre än budget? Med kostnader som negativa tal är lägre alltid sämre. */
 function arSamre(m, i) {
-  const rå = m.serier[1].v[i] - m.serier[0].v[i];
-  return m.typ === 'kostnad' ? rå > 0 : rå < 0;
+  return m.serier[1].v[i] < m.serier[0].v[i];
 }
 
 function medTecken(v) {
@@ -342,11 +341,9 @@ const RODTEXT = ' Röd text betyder alltid att utfallet är sämre än budget, o
 /** Formeln i klartext, så att tecknet aldrig är en gissning. */
 function formelText(m) {
   const samre = TECKEN === 'samre';
+  const formel = samre ? 'utfall − budget' : 'budget − utfall';
   const slut = samre ? ' Minus betyder sämre än budget, plus bättre.' : ' Minus betyder bättre än budget, plus sämre.';
-  const kost = samre ? 'budget − utfall' : 'utfall − budget';
-  const intakt = samre ? 'utfall − budget' : 'budget − utfall';
-  if (m.paneler) return 'Avvikelse: kostnader ' + kost + ', intäkter och resultat ' + intakt + '.' + slut + RODTEXT;
-  return 'Avvikelse = ' + (m.typ === 'kostnad' ? kost : intakt) + '.' + slut + RODTEXT;
+  return 'Kostnader skrivs som negativa tal. Avvikelse = ' + formel + ' för alla mått.' + slut + RODTEXT;
 }
 
 /** Bygger ett mått med budget och utfall. */
@@ -418,7 +415,7 @@ const MATT = {
     etiketter: MANADER,
     // Uppslag i stället för kopior, så att siffrorna bara finns på ett ställe.
     get paneler() { return [MATT.intakt, MATT.kostnad, MATT.resultat]; },
-    fot: () => 'Påhittade tal som bara visar formen. Resultat: intäkter minus kostnader. ' + formelText(MATT.samlat)
+    fot: () => 'Påhittade tal som bara visar formen. Resultat: intäkter plus kostnader (kostnader är negativa tal). ' + formelText(MATT.samlat)
   },
   kostnad: budgetmatt({
     kort: 'Kostnader',
@@ -443,9 +440,9 @@ const MATT = {
     etikett: 'Resultat (påhittade tal)',
     titel: 'Resultat, påhittade tal (tkr)',
     typ: 'resultat',
-    budget: INTAKT_BUDGET.map((v, i) => v - KOSTNAD_BUDGET[i]),
-    utfall: INTAKT_UTFALL.map((v, i) => v - KOSTNAD_UTFALL[i]),
-    extra: 'Resultat: intäkter minus kostnader. '
+    budget: INTAKT_BUDGET.map((v, i) => v + KOSTNAD_BUDGET[i]),
+    utfall: INTAKT_UTFALL.map((v, i) => v + KOSTNAD_UTFALL[i]),
+    extra: 'Resultat: intäkter plus kostnader (kostnader är negativa tal). '
   }),
   nyckeltal: budgetmatt({
     kort: 'Kostnad per besök',
@@ -454,7 +451,7 @@ const MATT = {
     typ: 'kostnad',
     budget: KOSTNAD_BUDGET.map((b, i) => Math.round((b * 1000) / BESOK[i])),
     utfall: KOSTNAD_UTFALL.map((u, i) => Math.round((u * 1000) / BESOK[i])),
-    extra: 'Nyckeltal: kostnad delat med antal besök. '
+    extra: 'Nyckeltal: kostnad delat med antal besök, negativt eftersom kostnader är negativa tal. '
   })
 };
 
@@ -567,7 +564,7 @@ function kurvpanel(m, g) {
   if (harAvvikelse) {
     const b = m.serier[0].v;
     const u = m.serier[1].v;
-    const samre = (d) => (m.typ === 'kostnad' ? d > 0 : d < 0);
+    const samre = (d) => d < 0;
     const fyll = (pts, over) => '<polygon points="' + pts.map((p) => p[0] + ',' + p[1]).join(' ') + '" fill="' + (over ? '#d9534f' : '#5b8fd0') + '" fill-opacity="0.3"/>';
     for (let i = 0; i < n - 1; i++) {
       const d0 = u[i] - b[i];
