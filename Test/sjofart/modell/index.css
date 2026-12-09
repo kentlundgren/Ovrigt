@@ -1,4 +1,4 @@
-/* Så hanterar jag data: in, omvandla, ut. Version 1.4, 2026-12-09. */
+/* Så hanterar jag data: in, omvandla, ut. Version 1.5, 2026-12-09. */
 
 :root {
   --text: #14212e;
@@ -336,3 +336,48 @@ footer { margin-top: 30px; text-align: center; }
 }
 .ankarmeddelande.show { opacity: 1; }
 @media print { .ankarlank, .ankarmeddelande { display: none; } }
+
+/* Diagram 3: kedjan i fyra organisationer */
+.kedjehuvud,
+.kedjarad {
+  display: grid;
+  grid-template-columns: 11rem 1fr 2.2rem 1fr 2.2rem 1fr;
+  align-items: center;
+  gap: 4px;
+}
+.kedjehuvud span { font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--bla); text-align: center; }
+.kedjarad {
+  width: 100%;
+  font: inherit;
+  text-align: left;
+  border: 1px solid var(--kant);
+  border-radius: 12px;
+  background: #fff;
+  padding: 8px 10px;
+  margin: 8px 0 0;
+  cursor: pointer;
+}
+.kedjarad:hover,
+.kedjarad:focus-visible { border-color: var(--bla); outline: 2px solid #8fb3dc; }
+.kedjarad[aria-expanded="true"] { background: var(--bla-ljus); border-color: var(--bla); }
+.kedjaorg { font-weight: 600; }
+.chip {
+  display: block;
+  padding: 7px 10px;
+  border-radius: 10px;
+  text-align: center;
+  background: #fafcff;
+  border: 1px solid var(--kant);
+}
+.chip.mitten { background: var(--bla-ljus); border-color: var(--bla); }
+.chip.ut { background: var(--gron); }
+.chipetikett { display: none; font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; color: var(--dam); }
+.kedjapil { text-align: center; color: var(--bla); font-size: 1.5rem; font-weight: 700; line-height: 1; }
+.kedjapil::before { content: '➜'; }
+.kedjatext { margin: 4px 0 0; padding: 8px 12px; border-left: 4px solid var(--bla); background: var(--bla-ljus); border-radius: 0 8px 8px 0; }
+@media (max-width: 700px) {
+  .kedjehuvud { display: none; }
+  .kedjarad { grid-template-columns: 1fr; }
+  .chipetikett { display: block; }
+  .kedjapil::before { content: '⬇'; }
+}

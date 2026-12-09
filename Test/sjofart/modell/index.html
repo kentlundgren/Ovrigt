@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <!--
   Så hanterar jag data: in, omvandla, ut (klickbar modell).
+  UPPDATERING 2026-12-09: nytt avsnitt Hela kedjan (Diagram 3) med fyra organisationer, och en not om tabell eller diagram i BI-system. Version 1.5.
   UPPDATERING 2026-12-09: rad tillbaka till Sjöfarten i siffror under ingressen. Version 1.4.
   UPPDATERING 2026-12-09: direktlänk till varje rubrik, diagram och tabell. Version 1.3.
   UPPDATERING 2026-12-09: tydligare in, omvandling, ut-figur med pilar och siffror i oordning och ordning. Version 1.2.
@@ -115,6 +116,28 @@
     </section>
 
     <section>
+      <h2 id="Kedjan">Hela kedjan: från indata till rapport</h2>
+      <p>
+        Jag är van vid att ta ansvar för hela kedjan av data: från indata, via omvandling, till rapporter. Samma tre steg
+        har sett olika ut i fyra organisationer. Klicka på en rad i <a href="#Diagram3">Diagram 3</a> för att läsa kedjan.
+      </p>
+      <figure>
+        <figcaption id="Diagram3"><strong>Diagram 3.</strong> Kedjan från indata via omvandling till rapporter i fyra organisationer</figcaption>
+        <div class="kedjehuvud" aria-hidden="true">
+          <span></span><span>Indata</span><span></span><span>Omvandling</span><span></span><span>Rapporter</span>
+        </div>
+        <div id="kedjor" class="kedjor"></div>
+      </figure>
+      <h3 id="TabellEllerDiagram">Tabell eller diagram i rapporten</h3>
+      <p>
+        Min erfarenhet är att många BI-system är bra på att presentera data som tabeller, men att det kan vara svårare att få fram
+        diagram och grafer som passar mottagaren. I tre av kedjorna ovan blev Excel eller Word sista steget. Det är min egen
+        iakttagelse, inte en mätning. Samma data kan, som i <a href="#Diagram2">Diagram 2</a>, visas både som tabell och som diagram.
+        Ingen form är bättre än den andra: olika utformning passar olika personer.
+      </p>
+    </section>
+
+    <section>
       <h2 id="Varfor">Varför jag arbetar verksamhetsnära</h2>
       <ul class="varfor">
         <li>Jag är nyfiken och vill lära mig hur verksamheten fungerar.</li>
@@ -152,7 +175,7 @@
   </main>
 
   <footer>
-    <p class="versionsrad">Kent Lundgren · Version 1.4 · 2026-12-09</p>
+    <p class="versionsrad">Kent Lundgren · Version 1.5 · 2026-12-09</p>
   </footer>
 
   <a class="corner corner-left" href="https://github.com/kentlundgren/Ovrigt/tree/main/Test/sjofart/modell" target="_blank" rel="noopener">{ } GitHub</a>
