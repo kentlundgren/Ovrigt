@@ -2,7 +2,7 @@
 <html lang="sv"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Sjöfarten i siffror 2021–2025</title>
-<!-- UPPDATERING 2026-12-09: version 1.14, avgifterna och klimatkompensationen, svepning och mobil layout i bildspelet -->
+<!-- UPPDATERING 2026-12-09: version 1.16, kostnader negativa i tabeller, positiva i diagram, negativt resultat i rött -->
 <meta name="description" content="Anlöp, lotsning och resultat hos Sjöfartsverket 2021–2025 i fyra diagram.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Sjöfarten i siffror 2021–2025">
@@ -14,7 +14,7 @@
 <meta name="twitter:card" content="summary_large_image"><style>
 body{font:16px/1.5 system-ui,Segoe UI,sans-serif;max-width:820px;margin:0 auto;padding:24px 16px 80px;color:#14212e;background:#fff}
 h1{margin:0}h2{font-size:1.15rem;margin-top:2.4rem}h2 a{color:inherit;text-decoration:none}
-svg{width:100%;height:auto}svg text{font-size:12px;fill:#52606d}svg .etk{fill:#14212e}svg .diff{font-size:15px;font-weight:700}.nat{stroke:#e6e9ec}.bas{stroke:#8a96a3}
+svg{width:100%;height:auto}svg text{font-size:12px;fill:#52606d}svg .etk{fill:#14212e}svg .diff{font-size:15px;font-weight:700}svg .neg{fill:#c0392b}td.neg{color:#c0392b}.nat{stroke:#e6e9ec}.bas{stroke:#8a96a3}
 .val{display:flex;flex-wrap:wrap;gap:6px 20px}.val div{display:flex;flex-wrap:wrap;gap:4px}
 .val button{font:inherit;font-size:.85rem;padding:4px 12px;border:1px solid #b9c6d3;background:#fff;color:#14212e;border-radius:999px;cursor:pointer}
 .val button[aria-pressed=true]{background:#1a3a5c;border-color:#1a3a5c;color:#fff}
@@ -138,7 +138,7 @@ Läs resonemanget på bloggen: <a href="https://controllerutangranser.wordpress.
 <div class="yta">
 </div>
 <p class="underlag">Underlag: Flerårsöversikten för affärsverket på s. 86 i årsredovisningen (tabell, mnkr). Tabellraderna är omgjorda till diagram.</p>
-<p>Rörelseresultatet är summa rörelseintäkter minus rörelsekostnader. Kostnaderna har ökat med 637 mnkr sedan 2021. <span class="term" tabindex="0" data-t="Farledsavgifter och lotsavgifter tillsammans.">Sjöfartsavgifterna</span> har ökat med 596 mnkr, främst genom ett lyft 2025.</p>
+<p>Kostnaderna skrivs som negativa tal, så rörelseresultatet är summa rörelseintäkter plus rörelsekostnader. Kostnaderna har ökat med 637 mnkr sedan 2021, från −2 490 till −3 127 mnkr. <span class="term" tabindex="0" data-t="Farledsavgifter och lotsavgifter tillsammans.">Sjöfartsavgifterna</span> har ökat med 596 mnkr, främst genom ett lyft 2025.</p>
 <h3>Sjöfartsavgifterna 2023 och 2024</h3>
 <p>Avgifterna var lägre 2023 än 2022. Staten gav 300 mnkr i klimatkompensation för vart och ett av åren 2023 och 2024, och farledsavgiften sänktes (<a href="https://sjofartsverket.se/sv/om-oss/nyheter-och-press/nyheter/nu-blir-det-billigare-for-sjofarten">Sjöfartsverket, 2022</a>). Pengarna räknas som <span class="term" tabindex="0" data-t="Pengar som riksdagen anvisar i statens budget för ett bestämt ändamål.">anslag</span>, så de finns med i alla intäkter. Hela nedgången 2023 beror inte på sänkningen, eftersom även godset minskade.</p>
 <h3>2024</h3>
@@ -234,7 +234,7 @@ Läs resonemanget på bloggen: <a href="https://controllerutangranser.wordpress.
 <dt>Index 2021 = 100</dt>
 <dd>Värdet 2021 sätts till 100. Värdet 81 betyder 19 procent lägre än 2021.</dd>
 <dt>Rörelseresultat, mnkr</dt>
-<dd>Verksamhetens intäkter minus kostnader före finansiella poster, i miljoner kronor.</dd></dl>
+<dd>Verksamhetens intäkter plus kostnader före finansiella poster, i miljoner kronor. Kostnaderna är negativa tal.</dd></dl>
 </section>
 <h2 id="kalla"><a href="#kalla">Källor</a></h2>
 <p class="kalla">Regeringen (2025) <i>Budgetpropositionen för 2026, utgiftsområde 22</i>. Prop. 2025/26:1. Tillgänglig: <a href="https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/budgetpropositionen-for-2026-utgiftsomrade-22_hd031d24/html/">https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/budgetpropositionen-for-2026-utgiftsomrade-22_hd031d24/html/</a> (hämtad 2026-12-08). <i>(Anslagen 2024–2026.)</i></p>
@@ -245,7 +245,7 @@ Läs resonemanget på bloggen: <a href="https://controllerutangranser.wordpress.
 <p class="kalla">Statskontoret (2023) <i>Sjöfartsverkets verksamhets- och finansieringsform</i>. 2023:3. Tillgänglig: <a href="https://www.statskontoret.se/uppdrag-och-rapporter/rapporter/2023/sjofartsverkets-verksamhets--och-finansieringsform/lasrapporten">https://www.statskontoret.se/uppdrag-och-rapporter/rapporter/2023/sjofartsverkets-verksamhets--och-finansieringsform/lasrapporten</a> (hämtad 2026-12-08). <i>(Höjningen av lotsavgiften 2022 och avgifternas effekt på överflyttning.)</i></p>
 <footer>
 <p>Siffrorna är hämtade ur angivna källor och inte kvalitetssäkrade. Index, procent och kvoter är mina egna beräkningar. Statistiken kan revideras bakåt.</p>
-<p>Kent Lundgren · Version 1.14 · 2026-12-09</p></footer>
+<p>Kent Lundgren · Version 1.16 · 2026-12-09</p></footer>
 <a class="corner cl" href="https://github.com/kentlundgren/Ovrigt/tree/main/Test/sjofart" target="_blank" rel="noopener">{ } GitHub</a><button type="button" class="corner cr" id="teknik">&lt;/&gt; teknik</button>
 <dialog id="m">
 <h2>Teknik</h2>
@@ -550,18 +550,18 @@ const AR=[2021, 2022, 2023, 2024, 2025], D=[
    {
     "namn": "Rörelsekostnader",
     "v": [
-     2490,
-     2589,
-     2875,
-     3415,
-     3127
+     -2490,
+     -2589,
+     -2875,
+     -3415,
+     -3127
     ],
     "farg": "#eb6834",
     "enhet": "mnkr",
     "underlag": "Flerårsöversikten s. 86",
     "grupp": "a",
     "streck": false,
-    "ord": "Externa kostnader samt avskrivningar och nedskrivningar."
+    "ord": "Externa kostnader samt avskrivningar och nedskrivningar. Kostnader skrivs som negativa tal."
    },
    {
     "namn": "Summa rörelseintäkter",
@@ -577,10 +577,10 @@ const AR=[2021, 2022, 2023, 2024, 2025], D=[
     "underlag": "Flerårsöversikten s. 86",
     "grupp": "a",
     "streck": false,
-    "ord": "Sjöfartsavgifter och övriga rörelseintäkter tillsammans. Rörelseresultatet är summan minus rörelsekostnaderna."
+    "ord": "Sjöfartsavgifter och övriga rörelseintäkter tillsammans. Rörelseresultatet är summan plus rörelsekostnaderna, som är negativa tal."
    }
   ],
-  "text": "Rörelseresultatet är summa rörelseintäkter minus rörelsekostnader. Kostnaderna har ökat med 637 mnkr sedan 2021. Sjöfartsavgifterna har ökat med 596 mnkr, främst genom ett lyft 2025.",
+  "text": "Kostnaderna skrivs som negativa tal, så rörelseresultatet är summa rörelseintäkter plus rörelsekostnader. Kostnaderna har ökat med 637 mnkr sedan 2021, från −2 490 till −3 127 mnkr. Sjöfartsavgifterna har ökat med 596 mnkr, främst genom ett lyft 2025.",
   "analys": [
    [
     "Sjöfartsavgifterna 2023 och 2024",
@@ -610,10 +610,14 @@ const AR=[2021, 2022, 2023, 2024, 2025], D=[
 ];
 const VY={index:'Index (2021 = 100)',antal:'Antal',andring:'Förändring mot året före'};
 const tal=(v,d=0)=>v.toLocaleString('sv-SE',{minimumFractionDigits:d,maximumFractionDigits:d});
-function omrakna(s,vy){return s.v.map((x,i)=>vy==='index'?x/s.v[0]*100:vy==='andring'?(i?(x/s.v[i-1]-1)*100:null):x);}
+function omrakna(s,vy){return s.v.map((x,i)=>vy==='index'?x/s.v[0]*100:vy==='andring'?(i?(x-s.v[i-1])/Math.abs(s.v[i-1])*100:null):x);}
 function format(x,vy,s){if(x===null)return '–';if(vy==='index')return tal(x);if(vy==='andring')return (x>0?'+':'')+tal(x,1)+' %';return tal(x);}
 function steg(spann){const p=Math.pow(10,Math.floor(Math.log10(spann/5)));return [1,2,5,10].map(m=>m*p).find(s=>spann/s<=7);}
+// I diagram visas kostnaderna som positiva belopp (staplar och linjer jämförs bättre så).
+// I tabeller och kalkyler står de som negativa tal.
+function positiv(s){return s.v.every(x=>x<0)?{...s,v:s.v.map(Math.abs)}:s;}
 function rita(serier,vy,d,skala,enhet){
+  serier=serier.map(positiv);
   const W=760,H=300,L=64,R=24,T=14,B=30;
   const alla=serier.flatMap(s=>omrakna(s,vy)).filter(x=>x!==null).map(x=>x/skala);
   const staplar=d.id==='d3';
@@ -630,7 +634,7 @@ function rita(serier,vy,d,skala,enhet){
     const v=omrakna(s,vy);
     const tips=i=>`${s.namn} ${AR[i]}: ${format(v[i],vy,s)}${vy==='antal'?' '+s.enhet:''}${vy==='antal'?'':` (värde i källan: ${tal(s.v[i])} ${s.enhet})`}. Underlag: ${s.underlag.replace(/[.]$/,'')}.`;
     if(staplar){v.forEach((a,i)=>{const topp=Math.min(y(a),y(0)),h=Math.abs(y(a)-y(0));
-      o+=`<rect x="${x(i)-24}" y="${topp}" width="48" height="${h}" rx="3" fill="${a>=0?'#2a78d6':'#eb6834'}" tabindex="0" data-t="${tips(i)}"/><text x="${x(i)}" y="${a>=0?topp-5:topp+h+13}" text-anchor="middle" class="etk">${tal(a)}</text>`;});return;}
+      o+=`<rect x="${x(i)-24}" y="${topp}" width="48" height="${h}" rx="3" fill="${a>=0?'#2a78d6':'#c0392b'}" tabindex="0" data-t="${tips(i)}"/><text x="${x(i)}" y="${a>=0?topp-5:topp+h+13}" text-anchor="middle" class="etk">${tal(a)}</text>`;});return;}
     const p=v.map((a,i)=>a===null?null:[x(i),y(a/skala),i]).filter(Boolean);
     o+=`<polyline fill="none" stroke="${s.farg}" stroke-width="2" ${s.streck?'stroke-dasharray="6 4"':''} points="${p.map(q=>q[0]+','+q[1]).join(' ')}"/>`;
     p.forEach(q=>o+=`<circle cx="${q[0]}" cy="${q[1]}" r="6" fill="${s.streck?'#fff':s.farg}" stroke="${s.farg}" stroke-width="2" tabindex="0" data-t="${tips(q[2])}"/>`);
@@ -640,6 +644,7 @@ function rita(serier,vy,d,skala,enhet){
   return (enhet?`<p class="enhet">${enhet}</p>`:'')+o+forkl;
 }
 function ritaGap(d){
+  d={...d,serier:d.serier.map(positiv)};
   const W=760,H=410,L=64,R=24,T=28,B=30,MAX=3600,KOMP={2023:300,2024:300};
   const [avg,,kost,sum]=d.serier, res=D[2].serier[0].v;
   const y=v=>T+(MAX-v)/MAX*(H-T-B), x=i=>L+40+i*(W-L-R-80)/4;
@@ -663,7 +668,7 @@ function ritaGap(d){
     o+=`<polyline fill="none" stroke="${farg}" stroke-width="3" ${streck?'stroke-dasharray="7 4"':''} points="${s.v.map((v,i)=>x(i)+','+y(v)).join(' ')}"/>`;
     s.v.forEach((v,i)=>o+=`<circle cx="${x(i)}" cy="${y(v)}" r="5" fill="${farg}" tabindex="0" data-t="${s===sum?'Alla intäkter':'Kostnader'} ${AR[i]}: ${tal(v)} mnkr. ${ut(s)}"/>`);
   });
-  res.forEach((r,i)=>o+=`<text x="${x(i)}" y="${y(Math.max(sum.v[i],kost.v[i]))-11}" text-anchor="middle" class="etk diff" tabindex="0" data-t="Intäkter minus kostnader ${AR[i]}.">${r>0?'+':'−'}${tal(Math.abs(r))}</text>`);
+  res.forEach((r,i)=>o+=`<text x="${x(i)}" y="${y(Math.max(sum.v[i],kost.v[i]))-11}" text-anchor="middle" class="etk diff${r<0?' neg':''}" tabindex="0" data-t="Rörelseresultat ${AR[i]}: intäkter minus kostnaderna. Diagrammet visar kostnaderna som positiva belopp, tabellen som negativa tal.">${r>0?'+':'−'}${tal(Math.abs(r))}</text>`);
   const post=(stil,namn)=>`<li><span style="${stil}"></span>${namn}</li>`;
   return '<p class="enhet">Talen överst visar intäkter minus kostnader. Blå yta är överskott, orange är underskott.</p>'+o+'</svg><ul class="forkl">'
     +post('border-color:#2a78d6;border-style:solid','Alla intäkter')+post('border-color:#6b7280;border-style:dashed','Kostnader')
@@ -676,9 +681,9 @@ function tabell(d,vy){
   const extra=[];
   if(vy==='antal'&&d.id==='d1')extra.push(['Ton gods per deklarerat anlöp, last',AR.map((a,i)=>tal(d.serier[4].v[i]/d.serier[0].v[i]))],['Ton gods per debiterat anlöp, last',AR.map((a,i)=>tal(d.serier[4].v[i]/d.serier[1].v[i]))]);
   if(vy==='antal'&&d.id==='d2')extra.push(['Timmar per beställning',AR.map((a,i)=>tal(d.serier[1].v[i]/d.serier[0].v[i],2))]);
-  if(vy==='antal'&&d.id==='d4')extra.push(['Rörelseresultat',AR.map((a,i)=>tal(d.serier[0].v[i]+d.serier[1].v[i]-d.serier[2].v[i]))]);
+  if(vy==='antal'&&d.id==='d4')extra.push(['Rörelseresultat',AR.map((a,i)=>d.serier[0].v[i]+d.serier[1].v[i]+d.serier[2].v[i])]);
   return '<div class="rull"><table><tr>'+huvud.concat(extra.map(e=>e[0])).map(h=>`<th>${h}</th>`).join('')+'</tr>'+
-    AR.map((a,i)=>`<tr><td>${a}</td>`+d.serier.map((s,k)=>`<td tabindex="0" data-t="Underlag: ${s.underlag.replace(/[.]$/,'')}. Värde i källan: ${tal(s.v[i])} ${s.enhet}.">${format(kol[k][i],vy,s)}</td>`).join('')+extra.map(e=>`<td data-t="Min beräkning ur värdena i källan.">${e[1][i]}</td>`).join('')+'</tr>').join('')+'</table></div>';
+    AR.map((a,i)=>`<tr><td>${a}</td>`+d.serier.map((s,k)=>`<td tabindex="0"${vy!=='antal'&&kol[k][i]<0?' class="neg"':''} data-t="Underlag: ${s.underlag.replace(/[.]$/,'')}. Värde i källan: ${tal(s.v[i])} ${s.enhet}.">${format(kol[k][i],vy,s)}</td>`).join('')+extra.map(e=>`<td data-t="Min beräkning ur värdena i källan."${typeof e[1][i]==='number'&&e[1][i]<0?' class="neg"':''}>${typeof e[1][i]==='number'?tal(e[1][i]):e[1][i]}</td>`).join('')+'</tr>').join('')+'</table></div>';
 }
 const tips=document.getElementById('tips');
 const dolj=()=>tips.style.display='none';

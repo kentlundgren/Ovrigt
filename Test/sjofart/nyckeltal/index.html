@@ -2,7 +2,7 @@
 <html lang="sv"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Räkna själv: nyckeltal för sjöfarten 2025</title>
-<!-- UPPDATERING 2026-12-09: version 1.4, notering om lägre farledsavgift 2023–2024 -->
+<!-- UPPDATERING 2026-12-09: version 1.5, kostnader som negativa tal, negativa utdata i rött -->
 <meta name="description" content="Räkna själv: avgift och gods per anlöp och rörelsemarginal, ur Sjöfartsverkets årsredovisning 2025.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Vad kostar ett anlöp?">
@@ -46,8 +46,8 @@ small,footer,.kalla{color:#52606d;font-size:.82rem}small{display:block}
 <tr><td class="v in"><input id="dek" inputmode="decimal" value="20590" aria-label="Deklarerade anlöp, lastfartyg"></td><td>stycken</td><td>Deklarerade anlöp, lastfartyg</td><td></td><td><a href="https://sjofartsverket.se/globalassets/sjov-ar-2025.pdf#page=34">s. 34</a></td></tr>
 <tr><td class="v in"><input id="gods" inputmode="decimal" value="114787413" aria-label="Gods på lastfartyg"></td><td>ton</td><td>Gods på lastfartyg</td><td></td><td><a href="https://sjofartsverket.se/globalassets/sjov-ar-2025.pdf#page=35">s. 35</a></td></tr>
 <tr><td class="v in"><input id="int" inputmode="decimal" value="3235" aria-label="Rörelseintäkter"></td><td>mnkr</td><td>Rörelseintäkter</td><td></td><td><a href="https://sjofartsverket.se/globalassets/sjov-ar-2025.pdf#page=86">s. 86</a></td></tr>
-<tr><td class="v in"><input id="kost" inputmode="decimal" value="3127" aria-label="Rörelsekostnader"></td><td>mnkr</td><td>Rörelsekostnader</td><td></td><td>Inklusive avskrivningar, <a href="https://sjofartsverket.se/globalassets/sjov-ar-2025.pdf#page=86">s. 86</a></td></tr>
-<tr><td class="v in"><input id="avs" inputmode="decimal" value="259" aria-label="Av- och nedskrivningar"></td><td>mnkr</td><td>Av- och nedskrivningar</td><td></td><td><a href="https://sjofartsverket.se/globalassets/sjov-ar-2025.pdf#page=86">s. 86</a></td></tr>
+<tr><td class="v in"><input id="kost" inputmode="decimal" value="-3127" aria-label="Rörelsekostnader"></td><td>mnkr</td><td>Rörelsekostnader</td><td></td><td>Inklusive avskrivningar. Kostnader skrivs som negativa tal, <a href="https://sjofartsverket.se/globalassets/sjov-ar-2025.pdf#page=86">s. 86</a></td></tr>
+<tr><td class="v in"><input id="avs" inputmode="decimal" value="-259" aria-label="Av- och nedskrivningar"></td><td>mnkr</td><td>Av- och nedskrivningar</td><td></td><td>Kostnad, därför negativ, <a href="https://sjofartsverket.se/globalassets/sjov-ar-2025.pdf#page=86">s. 86</a></td></tr>
 <tr><td class="v in"><input id="trv" inputmode="decimal" value="14" aria-label="Bidrag från Trafikverket för investeringar"></td><td>mnkr</td><td>Bidrag från Trafikverket för investeringar</td><td></td><td>Räknas bort i det justerade måttet, <a href="https://sjofartsverket.se/globalassets/sjov-ar-2025.pdf#page=87">s. 87</a></td></tr>
 <tr><td class="v in"><input id="ek" inputmode="decimal" value="1233" aria-label="Eget kapital"></td><td>mnkr</td><td>Eget kapital</td><td>minst 500</td><td>Målet gäller över en konjunkturcykel, <a href="https://sjofartsverket.se/globalassets/sjov-ar-2025.pdf#page=86">s. 86</a></td></tr>
 <tr><td class="v in"><input id="cyk" inputmode="decimal" value="8,18" aria-label="Justerad rörelsemarginal, snitt tio år"></td><td>procent</td><td>Justerad rörelsemarginal, snitt tio år</td><td>12</td><td>Det här värdet ska jämföras med målet, <a href="https://sjofartsverket.se/globalassets/sjov-ar-2025.pdf#page=87">s. 87</a></td></tr>
@@ -95,9 +95,9 @@ small,footer,.kalla{color:#52606d;font-size:.82rem}small{display:block}
 <div class="rull">
 <table><colgroup><col><col><col><col><col></colgroup>
 <tr><th>Värde</th><th>Enhet</th><th>Nyckeltal</th><th>Mål</th><th>Kommentar</th></tr>
-<tr><td class="v ut" id="u9"></td><td>mnkr</td><td>Rörelseresultat<small>intäkter − kostnader</small></td><td></td><td>Årsredovisningen visar 109 på grund av avrundning</td></tr>
+<tr><td class="v ut" id="u9"></td><td>mnkr</td><td>Rörelseresultat<small>intäkter + kostnader (kostnaderna är negativa)</small></td><td></td><td>Årsredovisningen visar 109 på grund av avrundning</td></tr>
 <tr><td class="v ut" id="u10"></td><td>procent</td><td>Rörelsemarginal efter avskrivningar<small>resultat / intäkter</small></td><td></td><td>Rätt räknat, men inte det mått målet gäller</td></tr>
-<tr><td class="v ut" id="u11"></td><td>procent</td><td>Justerad rörelsemarginal 2025<small>(resultat + avskrivningar) / (intäkter − bidrag från Trafikverket)</small></td><td></td><td>Årsredovisningens definition (not 37)</td></tr>
+<tr><td class="v ut" id="u11"></td><td>procent</td><td>Justerad rörelsemarginal 2025<small>(resultat − avskrivningar) / (intäkter − bidrag från Trafikverket), avskrivningarna läggs tillbaka</small></td><td></td><td>Årsredovisningens definition (not 37)</td></tr>
 </table>
 </div>
 </section>
@@ -107,15 +107,15 @@ small,footer,.kalla{color:#52606d;font-size:.82rem}small{display:block}
 <p class="kalla">Sjöfartsverket (2026) <i>Årsredovisning 2025</i>. Norrköping: Sjöfartsverket. Tillgänglig: <a href="https://sjofartsverket.se/globalassets/sjov-ar-2025.pdf">https://sjofartsverket.se/globalassets/sjov-ar-2025.pdf</a> (hämtad 2026-12-08). <i>(Källa för alla indata.)</i></p>
 <footer>
 <p>Siffrorna är hämtade ur angivna källor och inte kvalitetssäkrade. Beräkningarna är mina egna.</p>
-<p>Kent Lundgren · Version 1.4 · 2026-12-09</p></footer>
+<p>Kent Lundgren · Version 1.5 · 2026-12-09</p></footer>
 <a class="corner cl" href="https://github.com/kentlundgren/Ovrigt/tree/main/Test/sjofart/nyckeltal" target="_blank" rel="noopener">{ } GitHub</a><button type="button" class="corner cr" id="teknik">&lt;/&gt; teknik</button>
 <dialog id="m">
 <h2>Teknik</h2>
 <p>En fristående HTML-fil. JavaScript räknar om de gröna fälten när ett gult eller grått fält ändras. Inga externa bibliotek, ingenting sparas.</p>
 <form method="dialog"><button>Stäng</button></form>
 </dialog>
-<script>const F=[["u0",v=>(v.ff+v.fg)*1e6/v.deb,0],["u1",v=>v.lo*1e6/v.be,0],["u2",v=>(v.ff+v.fg)*1e6/v.deb+v.n*v.lo*1e6/v.be,0],["u3",v=>v.a70/100*v.sj*1e6/v.deb,0],["u4",v=>100*(v.ff+v.fg)/v.sj,1],["u5",v=>v.gods/v.deb,0],["u6",v=>v.gods/v.dek,0],["u7",v=>100*v.deb/v.dek,1],["u8",v=>(v.ff+v.fg)*1e6/v.gods,2],["u9",v=>v.int-v.kost,0],["u10",v=>100*(v.int-v.kost)/v.int,1],["u11",v=>100*(v.int-v.kost+v.avs)/(v.int-v.trv),1]], IDS=['sj', 'ff', 'fg', 'lo', 'be', 'deb', 'dek', 'gods', 'int', 'kost', 'avs', 'trv', 'ek', 'cyk', 'n', 'a70'];
+<script>const F=[["u0",v=>(v.ff+v.fg)*1e6/v.deb,0],["u1",v=>v.lo*1e6/v.be,0],["u2",v=>(v.ff+v.fg)*1e6/v.deb+v.n*v.lo*1e6/v.be,0],["u3",v=>v.a70/100*v.sj*1e6/v.deb,0],["u4",v=>100*(v.ff+v.fg)/v.sj,1],["u5",v=>v.gods/v.deb,0],["u6",v=>v.gods/v.dek,0],["u7",v=>100*v.deb/v.dek,1],["u8",v=>(v.ff+v.fg)*1e6/v.gods,2],["u9",v=>v.int+v.kost,0],["u10",v=>100*(v.int+v.kost)/v.int,1],["u11",v=>100*(v.int+v.kost-v.avs)/(v.int-v.trv),1]], IDS=['sj', 'ff', 'fg', 'lo', 'be', 'deb', 'dek', 'gods', 'int', 'kost', 'avs', 'trv', 'ek', 'cyk', 'n', 'a70'];
 function rakna(){const v={};IDS.forEach(i=>v[i]=parseFloat(document.getElementById(i).value.replace(/\s/g,'').replace(',','.')));
-F.forEach(([id,f,d])=>{const x=f(v);document.getElementById(id).textContent=isFinite(x)?x.toLocaleString('sv-SE',{minimumFractionDigits:d,maximumFractionDigits:d}):'–';});}
+F.forEach(([id,f,d])=>{const x=f(v);const e=document.getElementById(id);e.textContent=isFinite(x)?x.toLocaleString('sv-SE',{minimumFractionDigits:d,maximumFractionDigits:d}):'–';e.style.color=x<0?'#a12727':'';});}
 document.addEventListener('input',rakna);rakna();
 document.getElementById('teknik').onclick=()=>document.getElementById('m').showModal();</script></body></html>
