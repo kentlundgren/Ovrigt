@@ -8,8 +8,10 @@ En klickbar modell av hur jag samlar in och validerar data, omvandlar den och vi
 | --- | --- |
 | [index.html](https://kentlundgren.github.io/Ovrigt/Test/sjofart/modell/index.html) | Sidan |
 | [delningsbild.png](https://kentlundgren.github.io/Ovrigt/Test/sjofart/modell/delningsbild.png) | Bild som visas när länken delas |
+| [bildspel/](https://kentlundgren.github.io/Ovrigt/Test/sjofart/modell/bildspel/) | Samma innehåll som bildspel: Diagram 1 som startbild, en bild per berättelse, Data ut och Diagram 3 med en bild för varje fetmarkerad ruta |
+| [delat.js](https://github.com/kentlundgren/Ovrigt/blob/main/Test/sjofart/modell/delat.js) | Data och ritning som både sidan och bildspelet använder |
 | [index.css](https://github.com/kentlundgren/Ovrigt/blob/main/Test/sjofart/modell/index.css) | Stilar |
-| [index.js](https://github.com/kentlundgren/Ovrigt/blob/main/Test/sjofart/modell/index.js) | Data, diagram och interaktion |
+| [index.js](https://github.com/kentlundgren/Ovrigt/blob/main/Test/sjofart/modell/index.js) | Interaktion för sidan |
 
 Siffrorna om sjöfarten är hämtade ur angivna källor och inte kvalitetssäkrade. Kontrollera mot källan.
 

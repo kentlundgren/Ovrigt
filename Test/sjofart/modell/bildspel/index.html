@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Så hanterar jag data: bildspel</title>
+  <!--
+    UPPDATERING 2026-12-09: ny sida. Version 1.0.
+    Bildspel (slides) som visar modellen på ../ : data in, omvandla, ut. Bilderna ritas av ../delat.js,
+    samma data som sidan, så att texter och siffror inte kan glida isär.
+  -->
+  <meta name="description" content="Bildspel: en input-output-modell för hur jag samlar in, omvandlar och presenterar data.">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+  <nav class="smulor" aria-label="Brödsmulor">
+    <ol>
+      <li><a href="../../">Sjöfarten i siffror</a></li>
+      <li><a href="../">Så hanterar jag data</a></li>
+      <li aria-current="page">Bildspel</li>
+    </ol>
+  </nav>
+
+  <main id="bilder"></main>
+
+  <div class="styr" role="group" aria-label="Bläddra">
+    <button type="button" id="bak" aria-label="Föregående bild">◀</button>
+    <span id="raknare" aria-live="polite"></span>
+    <button type="button" id="fram" aria-label="Nästa bild">▶</button>
+    <button type="button" id="helskarm" title="Helskärm (F)">Helskärm</button>
+  </div>
+
+  <p class="ver">Kent Lundgren · Version 1.0 · 2026-12-09</p>
+
+  <a class="corner corner-left" href="https://github.com/kentlundgren/Ovrigt/tree/main/Test/sjofart/modell/bildspel" target="_blank" rel="noopener">{ } GitHub</a>
+  <button type="button" class="corner corner-right" id="techBtn" aria-label="Tekniköversikt">&lt;/&gt; teknik</button>
+
+  <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalRubrik">
+    <div class="modal">
+      <button type="button" class="stang" id="modalStang" aria-label="Stäng">×</button>
+      <h2 id="modalRubrik">Hur det här bildspelet är byggt</h2>
+      <h3>Tekniken</h3>
+      <div class="tech-grid">
+        <div class="tech-card">
+          <h4>En fristående sida</h4>
+          <p>HTML, CSS och JavaScript. Inga externa bibliotek och ingen data skickas någonstans.</p>
+        </div>
+        <div class="tech-card">
+          <h4>Samma data som sidan</h4>
+          <p>Texter, siffror, tabell och kurva kommer ur samma fil, <code>delat.js</code>, som modellsidan, så att de visar samma sak.</p>
+        </div>
+        <div class="tech-card">
+          <h4>Bläddra</h4>
+          <p>Pilknappar, piltangenter och mellanslag, siffertangenter, svep åt sidan på mobil och <code>#</code> i adressen till en viss bild. Webbläsarens bakåtknapp går tillbaka till föregående bild.</p>
+        </div>
+      </div>
+      <h3>Metoden</h3>
+      <div class="tech-grid">
+        <div class="tech-card">
+          <h4>Bara det som har en berättelse</h4>
+          <p>Rutor med en pil öppnar en bild med berättelsen. Rutor utan pil finns med för att modellen ska vara hel.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../delat.js"></script>
+  <script src="index.js"></script>
+</body>
+</html>
