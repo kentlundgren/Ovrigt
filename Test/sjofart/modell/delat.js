@@ -1,5 +1,6 @@
 /*
 * Delad kod och data för sidan och bildspelet: samma siffror och texter på båda ställena.
+* UPPDATERING 2026-12-09: ordet Minus i rött i knappen Minus = sämre än budget; dubbel mening borttagen under det samlade diagrammet. Version 1.20.
 * UPPDATERING 2026-12-09: samlat diagram med intäkter som linjer och kostnader som staplar (positiva belopp), resultatet under; analys per månad vid hovring på månaden i tabellen. Version 1.19.
 * UPPDATERING 2026-12-09: mer verkliga påhittade tal, intäkter och kostnader avviker åt olika håll i fyra månader. Version 1.18.
 * UPPDATERING 2026-12-09: kostnader är alltid negativa tal; samma formel för alla mått. Version 1.17.
@@ -383,8 +384,15 @@ function fotText(m) {
 function byggTeckenval(vidAndring) {
   const grupp = el('div', { class: 'val teckenval', role: 'group', 'aria-label': 'Tecken på avvikelsen' });
   grupp.appendChild(el('span', { class: 'valetikett', text: 'Tecken på avvikelsen:' }));
+  // I det förvalda läget står ordet Minus i rött, så att det syns att minus betyder sämre än budget.
   [['samre', 'Minus = sämre än budget'], ['battre', 'Minus = bättre än budget']].forEach(([nyckel, text]) => {
-    const k = el('button', { type: 'button', 'data-tecken': nyckel, 'aria-pressed': String(TECKEN === nyckel), text: text });
+    const k = el('button', { type: 'button', 'data-tecken': nyckel, 'aria-pressed': String(TECKEN === nyckel) });
+    if (nyckel === 'samre') {
+      k.appendChild(el('span', { class: 'minus-rod', text: 'Minus' }));
+      k.appendChild(document.createTextNode(text.slice(5)));
+    } else {
+      k.textContent = text;
+    }
     k.addEventListener('click', () => {
       TECKEN = nyckel;
       grupp.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tecken === TECKEN)));
@@ -692,7 +700,7 @@ function ritaSamlatDiagram(m) {
   ruta.appendChild(el('p', { class: 'forkl', text:
     'Intäkterna är linjer och kostnaderna staplar, båda som positiva belopp på samma skala. Streckad linje och ofylld stapel: budget. ' +
     'Heldragen linje och fylld stapel: utfall. Talen vid linjerna och i staplarna är avvikelsen mot budget. Resultatet står under, med noll på skalan. ' +
-    'I tabellen står kostnaderna som negativa tal. ' + formelText(m) }));
+    formelText(m).replace('Kostnader skrivs som negativa tal.', 'I tabellen står kostnaderna som negativa tal.') }));
   return ruta;
 }
 
