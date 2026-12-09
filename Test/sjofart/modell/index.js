@@ -1,5 +1,6 @@
 /*
  * Så hanterar jag data: in, omvandla, ut.
+ * UPPDATERING 2026-12-10: inget ändrat här utom versionen. Version 1.21.
  * UPPDATERING 2026-12-09: inget ändrat här utom versionen. Version 1.20.
  * UPPDATERING 2026-12-09: inget ändrat här utom versionen. Version 1.19.
  * UPPDATERING 2026-12-09: inget ändrat här utom versionen. Version 1.18.

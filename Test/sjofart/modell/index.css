@@ -407,3 +407,6 @@ table.samlad tbody th[scope="row"] { font-weight: 400; background: #fff; }
 table.samlad th .term { font-weight: 700; }
 table.samlad th .term::after { font-weight: 400; text-align: left; white-space: normal; }
 .minus-rod { color: #c0392b; }
+/* Teckenknapparna visar formeln vid hovring: ingen prickad linje, förklaringen under knappen. */
+.teckenval button.term { border-bottom-style: solid; cursor: pointer; }
+.teckenval button.term::after { font-weight: 400; text-align: left; white-space: normal; top: 2.4em; }

@@ -1,5 +1,6 @@
 /*
 * Delad kod och data för sidan och bildspelet: samma siffror och texter på båda ställena.
+* UPPDATERING 2026-12-10: måttet kostnad per besök borttaget; formeln för avvikelsen visas vid hovring på teckenknapparna. Version 1.21.
 * UPPDATERING 2026-12-09: ordet Minus i rött i knappen Minus = sämre än budget; dubbel mening borttagen under det samlade diagrammet. Version 1.20.
 * UPPDATERING 2026-12-09: samlat diagram med intäkter som linjer och kostnader som staplar (positiva belopp), resultatet under; analys per månad vid hovring på månaden i tabellen. Version 1.19.
 * UPPDATERING 2026-12-09: mer verkliga påhittade tal, intäkter och kostnader avviker åt olika håll i fyra månader. Version 1.18.
@@ -310,7 +311,6 @@ const FALL = {
 //   jan: både intäkter och kostnader bättre än budget   feb: båda sämre
 //   mar och maj: låg efterfrågan, färre besök och lägre intäkter, men lägre kostnader (mindre personal)
 //   apr och jun: hög efterfrågan, fler besök och högre intäkter, men högre kostnader (mer personal)
-const BESOK = [1800, 1900, 1700, 2300, 1850, 2350];
 // Kostnader skrivs alltid som negativa tal (−500 = en kostnad på 500). Då är intäkter plus kostnader lika med resultatet,
 // och utfall minus budget är negativt när utfallet är sämre, för alla mått.
 const KOSTNAD_BUDGET = [-500, -500, -500, -520, -520, -520];
@@ -386,7 +386,16 @@ function byggTeckenval(vidAndring) {
   grupp.appendChild(el('span', { class: 'valetikett', text: 'Tecken på avvikelsen:' }));
   // I det förvalda läget står ordet Minus i rött, så att det syns att minus betyder sämre än budget.
   [['samre', 'Minus = sämre än budget'], ['battre', 'Minus = bättre än budget']].forEach(([nyckel, text]) => {
-    const k = el('button', { type: 'button', 'data-tecken': nyckel, 'aria-pressed': String(TECKEN === nyckel) });
+    // Hovring, fokus eller tryck visar hur avvikelsen räknas.
+    const k = el('button', {
+      type: 'button',
+      class: 'term',
+      'data-tecken': nyckel,
+      'aria-pressed': String(TECKEN === nyckel),
+      'data-tip': nyckel === 'samre'
+        ? 'Avvikelse = utfall − budget. Exempel: budgeterad kostnad −520, utfall −545. Avvikelsen blir −545 − (−520) = −25: dyrare än budget, alltså sämre, och därför minus i rött.'
+        : 'Avvikelse = budget − utfall. Samma tal med omvänt tecken: kostnaden ovan blir +25. Röd text betyder ändå sämre än budget.'
+    });
     if (nyckel === 'samre') {
       k.appendChild(el('span', { class: 'minus-rod', text: 'Minus' }));
       k.appendChild(document.createTextNode(text.slice(5)));
@@ -457,15 +466,6 @@ const MATT = {
     budget: INTAKT_BUDGET.map((v, i) => v + KOSTNAD_BUDGET[i]),
     utfall: INTAKT_UTFALL.map((v, i) => v + KOSTNAD_UTFALL[i]),
     extra: 'Resultat: intäkter plus kostnader. '
-  }),
-  nyckeltal: budgetmatt({
-    kort: 'Kostnad per besök',
-    etikett: 'Kostnad per besök (påhittade tal)',
-    titel: 'Kostnad per besök, påhittade tal (kr per besök)',
-    typ: 'kostnad',
-    budget: KOSTNAD_BUDGET.map((b, i) => Math.round((b * 1000) / BESOK[i])),
-    utfall: KOSTNAD_UTFALL.map((u, i) => Math.round((u * 1000) / BESOK[i])),
-    extra: 'Nyckeltal: kostnad delat med antal besök, negativt eftersom kostnader är negativa tal. '
   })
 };
 
