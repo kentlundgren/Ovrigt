@@ -1,5 +1,6 @@
 /*
  * Bildspel: så hanterar jag data (in, omvandla, ut).
+ * UPPDATERING 2026-12-09: kurvan (delat.js) visar budget, utfall och avvikelse tydligare. Version 1.7.
  * UPPDATERING 2026-12-09: förklaring av BI-system under Diagram 3; lyssnar också på hashchange. Version 1.6.
  * UPPDATERING 2026-12-09: indata i svagt gult, med en rad som förklarar det. Version 1.5.
  * UPPDATERING 2026-12-09: huvudbilder är Diagram 1 och Data ut (Ut); övriga, även Diagram 3, är underbilder; pilar och svep går bara mellan huvudbilderna. Version 1.3.

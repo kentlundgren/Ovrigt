@@ -1,4 +1,4 @@
-/* Bildspel: så hanterar jag data. Version 1.6, 2026-12-09. */
+/* Bildspel: så hanterar jag data. Version 1.7, 2026-12-09. */
 
 :root {
   --text: #14212e;
@@ -186,7 +186,7 @@ th, td { border: 1px solid var(--kant); padding: 6px 10px; text-align: left; }
 th { background: #eef3f8; }
 td.tal, th.tal { text-align: right; font-variant-numeric: tabular-nums; }
 .over { color: #a12727; font-weight: 600; }
-svg.linje { width: 100%; height: auto; max-height: 42vh; }
+svg.linje { width: 100%; height: auto; max-height: 36vh; }
 .forkl { font-size: .85rem; color: var(--dam); }
 
 /* Diagram 3 och bilderna om de fetmarkerade rutorna */

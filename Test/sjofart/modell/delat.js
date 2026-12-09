@@ -1,5 +1,6 @@
 /*
 * Delad kod och data för sidan och bildspelet: samma siffror och texter på båda ställena.
+* UPPDATERING 2026-12-09: kurvan med färgförklaring, färgat fält för avvikelsen och avvikelsens värde vid varje månad (budget och utfall). Version 1.12.
 * UPPDATERING 2026-12-09: flyttad ur index.js. Version 1.9.
 */
 
@@ -381,7 +382,8 @@ function ritaTabell(m) {
 
 function ritaKurva(m) {
   const ns = 'http://www.w3.org/2000/svg';
-  const B = 640, H = 280, vänster = 64, höger = 16, topp = 16, botten = 40;
+  const B = 640, H = 310, vänster = 64, höger = 16, topp = 46, botten = 40;
+  const harAvvikelse = !m.verklig && m.serier.length === 2;
   const alla = m.serier.flatMap((s) => s.v);
   // Runda skalan till jämna tal (1, 2 eller 5 gånger en tiopotens).
   const spann = Math.max.apply(null, alla) - Math.min.apply(null, alla);
@@ -397,6 +399,52 @@ function ritaKurva(m) {
     ' points="' + s.v.map((d, i) => x(i) + ',' + y(d)).join(' ') + '"/>' +
     s.v.map((d, i) => '<circle cx="' + x(i) + '" cy="' + y(d) + '" r="4" fill="' + (s.streck ? '#fff' : s.farg) +
       '" stroke="' + s.farg + '" stroke-width="2"/>').join('');
+  // Färgförklaring överst i diagrammet: vilken linje som är vilken, och vad det färgade fältet betyder.
+  const fargruta = (xx, farg, op) => '<rect x="' + xx + '" y="9" width="22" height="12" rx="2" fill="' + farg + '" fill-opacity="' + op + '"/>';
+  const prick = (xx, yy) => '<text x="' + xx + '" y="' + yy + '" font-size="14" fill="#14212e">';
+  let forklaringsrad = '';
+  let fx = vänster;
+  m.serier.forEach((s) => {
+    forklaringsrad += '<line x1="' + fx + '" x2="' + (fx + 30) + '" y1="15" y2="15" stroke="' + s.farg + '" stroke-width="3"' + (s.streck ? ' stroke-dasharray="7 5"' : '') + '/>' +
+      '<circle cx="' + (fx + 15) + '" cy="15" r="4" fill="' + (s.streck ? '#fff' : s.farg) + '" stroke="' + s.farg + '" stroke-width="2"/>' +
+      prick(fx + 38, 20) + s.namn + '</text>';
+    fx += 38 + s.namn.length * 8 + 22;
+  });
+  if (harAvvikelse) {
+    forklaringsrad += fargruta(fx, '#d9534f', 0.35) + prick(fx + 28, 20) + 'Avvikelse: över budget</text>';
+    fx += 28 + 152 + 14;
+    forklaringsrad += fargruta(fx, '#5b8fd0', 0.35) + prick(fx + 28, 20) + 'under budget</text>';
+  }
+  // Färgat fält mellan budget och utfall, och avvikelsens värde vid varje punkt.
+  let fält = '';
+  let avvikelser = '';
+  if (harAvvikelse) {
+    const b = m.serier[0].v;
+    const u = m.serier[1].v;
+    const fyll = (pts, over) => '<polygon points="' + pts.map((p) => p[0] + ',' + p[1]).join(' ') + '" fill="' + (over ? '#d9534f' : '#5b8fd0') + '" fill-opacity="0.3"/>';
+    for (let i = 0; i < n - 1; i++) {
+      const d0 = u[i] - b[i];
+      const d1 = u[i + 1] - b[i + 1];
+      if (d0 * d1 >= 0) {
+        fält += fyll([[x(i), y(b[i])], [x(i + 1), y(b[i + 1])], [x(i + 1), y(u[i + 1])], [x(i), y(u[i])]], d0 + d1 > 0);
+      } else {
+        const t = d0 / (d0 - d1);
+        const xc = x(i) + t * (x(i + 1) - x(i));
+        const yc = y(b[i] + t * (b[i + 1] - b[i]));
+        fält += fyll([[x(i), y(b[i])], [xc, yc], [x(i), y(u[i])]], d0 > 0);
+        fält += fyll([[xc, yc], [x(i + 1), y(b[i + 1])], [x(i + 1), y(u[i + 1])]], d1 > 0);
+      }
+    }
+    m.etiketter.forEach((e, i) => {
+      const ya = y(b[i]);
+      const yb = y(u[i]);
+      const lucka = Math.abs(ya - yb);
+      const ty = lucka >= 24 ? (ya + yb) / 2 + 5 : Math.min(ya, yb) - 12;
+      avvikelser += '<text x="' + x(i) + '" y="' + ty + '" text-anchor="middle" font-size="14" font-weight="700" fill="' +
+        (m.beraknad.markera(m.serier, i) ? '#a12727' : '#1a3a5c') +
+        '" stroke="#fff" stroke-width="4" paint-order="stroke">' + m.beraknad.fn(m.serier, i) + '</text>';
+    });
+  }
   const etiketter = m.etiketter.map((e, i) =>
     '<text x="' + x(i) + '" y="' + (H - 16) + '" text-anchor="middle" font-size="14" fill="#52606d">' + e + '</text>').join('');
   const skala = [min, (min + max) / 2, max].map((s) =>
@@ -407,8 +455,9 @@ function ritaKurva(m) {
   svg.setAttribute('class', 'linje');
   svg.setAttribute('role', 'img');
   svg.setAttribute('aria-label', 'Linjediagram: ' + m.titel + '.');
-  svg.innerHTML = skala + m.serier.map(linje).join('') + etiketter;
-  const forklaring = m.serier.map((s) => (s.streck ? 'Streckad linje och ihålig punkt: ' : 'Heldragen linje och fylld punkt: ') + s.namn.toLowerCase()).join('. ');
+  svg.innerHTML = forklaringsrad + skala + fält + m.serier.map(linje).join('') + avvikelser + etiketter;
+  let forklaring = m.serier.map((s) => (s.streck ? 'Streckad linje och ihålig punkt: ' : 'Heldragen linje och fylld punkt: ') + s.namn.toLowerCase()).join('. ');
+  if (harAvvikelse) forklaring += '. Färgat fält och tal i diagrammet: avvikelsen, utfall minus budget (rött när utfallet ligger över budget)';
   const ruta = el('div');
   ruta.appendChild(svg);
   ruta.appendChild(el('p', { class: 'forkl', text: forklaring + '. ' + m.fot }));
