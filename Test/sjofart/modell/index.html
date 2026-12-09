@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <!--
   Så hanterar jag data: in, omvandla, ut (klickbar modell).
+  UPPDATERING 2026-12-09: röd text förklaras, teckenknapparna är grön- och rödtonade. Version 1.16.
+  UPPDATERING 2026-12-09: teckenläget Minus = bättre än budget ersätter Utfall − budget. Version 1.15.
+  UPPDATERING 2026-12-09: samlat mått med intäkter, kostnader och resultat i samma bild. Version 1.14.
+  UPPDATERING 2026-12-09: kostnader, intäkter, resultat och kostnad per besök som mått; växlingsbart tecken på avvikelsen, med referenser. Version 1.13.
   UPPDATERING 2026-12-09: Diagram 2 visar budget, utfall och avvikelse tydligare (färgförklaring, färgat fält, värden). Version 1.12.
   UPPDATERING 2026-12-09: förklaring av BI-system (beslutsstödsystem) under Diagram 3. Version 1.11.
   UPPDATERING 2026-12-09: indata i svagt gult (Input-zonen och Indata-rutorna i Diagram 1 och 3), som i mina kalkyler. Version 1.10.
@@ -49,7 +53,7 @@
     <h1 id="Start">Så hanterar jag data: in, omvandla, ut</h1>
     <p class="ingress">
       Jag arbetar verksamhetsnära: jag tar reda på vad data betyder innan jag räknar på den, och jag visar den på det sätt
-      som den som ska använda den förstår. Det här är en så kallad input-output-modell (<a href="https://en.wikipedia.org/wiki/IPO_model" target="_blank" rel="noopener">Wikipedia, u.å.</a>) av hur jag går tillväga. Klicka på rutorna i
+      som den som ska använda den förstår. Det här är en så kallad input-output-modell (<a href="https://en.wikipedia.org/wiki/IPO_model" target="_blank" rel="noopener">Wikipedia, u.å.a</a>) av hur jag går tillväga. Klicka på rutorna i
       <a href="#Diagram1">Diagram 1</a> för exempel, verktyg och länkar.
     </p>
     <p class="ingress">
@@ -83,7 +87,7 @@
         tabellen passar den som vill läsa av exakta värden, kurvan den som vill se utvecklingen, och olika utformning passar olika personer. I ett budgetexempel visar tabellen
         <span class="term" tabindex="0" data-tip="Budget: det som planerats för perioden.">budget</span>,
         <span class="term" tabindex="0" data-tip="Utfall: det som faktiskt hänt, bokfört eller mätt.">utfall</span> och
-        <span class="term" tabindex="0" data-tip="Avvikelse: utfall minus budget. Positivt tal betyder att utfallet ligger över budget.">avvikelse</span>.
+        <span class="term" tabindex="0" data-tip="Avvikelse: skillnaden mellan utfall och budget. Tecknet kan väljas: minus betyder sämre än budget, eller tvärtom minus betyder bättre än budget.">avvikelse</span>.
         Kurvan visar hur samma data utvecklas över tid. Välj mått: påhittade tal som bara visar formen, eller verkliga
         siffror ur Sjöfartsverkets årsredovisning.
       </p>
@@ -96,13 +100,26 @@
           <label class="nyckel">Mått:
             <select id="matt">
               <option value="anlop">Verkliga siffror: lastfartygens anlöp 2021–2025</option>
-              <option value="kostnad">Illustration: kostnad (påhittade tal)</option>
+              <option value="samlat">Illustration: intäkter, kostnader och resultat i samma bild (påhittade tal)</option>
+              <option value="kostnad">Illustration: kostnader (påhittade tal)</option>
+              <option value="intakt">Illustration: intäkter (påhittade tal)</option>
+              <option value="resultat">Illustration: resultat (påhittade tal)</option>
               <option value="nyckeltal">Illustration: kostnad per besök (påhittade tal)</option>
             </select>
           </label>
         </div>
+        <div id="teckenplats"></div>
         <div id="presentation"></div>
       </figure>
+      <p class="not" id="TeckenAvvikelse">
+        <strong>Om tecknet på avvikelsen.</strong> Det finns ingen enhetlig standard, och ett tecken kan läsas på två sätt.
+        <a href="https://www.metabase.com/metrics/budget-variance" target="_blank" rel="noopener">Metabase (u.å.)</a> skriver att avvikelser för intäkter och kostnader ofta
+        har olika teckenregler och att beräkningen därför bör anges i klartext.
+        <a href="https://en.wikipedia.org/wiki/Variance_(accounting)" target="_blank" rel="noopener">Wikipedia (u.å.b)</a> beskriver fördelaktig och ofördelaktig avvikelse för både kostnader och intäkter.
+        I en kommunal månadsuppföljning, <a href="https://www.sala.se/resources/files/%2F_Nystruktur%2FProtokoll-kallelser%2FPolitisk%20organisation%2FV%C3%A5rd-%20och%20omsorgsn%C3%A4mnd%2F2026%2FSAN%202026-04-16%2F/M%C3%A5nadsuppf%C3%B6ljning%20t%20o%20m%20mars%202026.pdf" target="_blank" rel="noopener">Sala kommun (2026)</a>, står
+        −13,8 mnkr för högre kostnader än budgeterat, alltså minus för sämre. Här är därför <em>minus = sämre än budget</em> förvalt,
+        och formeln står under tabellen. Röd text betyder alltid att utfallet är sämre än budget, oavsett om tecknet är plus eller minus. Du kan växla till spegelbilden, <em>minus = bättre än budget</em>, där tecknet betyder samma sak för kostnader, intäkter och resultat. Siffrorna i exemplen är påhittade.
+      </p>
     </section>
 
     <section>
@@ -176,10 +193,25 @@
           Tillgänglig: <a href="https://sjofartsverket.se/globalassets/sjov-ar-2025.pdf" target="_blank" rel="noopener">https://sjofartsverket.se/globalassets/sjov-ar-2025.pdf</a>
           (hämtad 2026-12-08). <em>(Källa för anlöpen i Diagram 2, Tabell 1 på s. 34.)</em>
         </li>
+        <li id="ref-metabase">
+          Metabase (u.å.) <em>Budget variance</em>.
+          Tillgänglig: <a href="https://www.metabase.com/metrics/budget-variance" target="_blank" rel="noopener">https://www.metabase.com/metrics/budget-variance</a>
+          (hämtad 2026-12-09). <em>(Anger att intäkts- och kostnadsavvikelser ofta har olika teckenregler och att beräkningen bör märkas ut i klartext. Källa för valet att visa formeln.)</em>
+        </li>
+        <li id="ref-sala">
+          Sala kommun (2026) <em>Månadsuppföljning t.o.m. mars 2026, Social- och arbetsmarknadsnämnden</em>.
+          Tillgänglig: <a href="https://www.sala.se/resources/files/%2F_Nystruktur%2FProtokoll-kallelser%2FPolitisk%20organisation%2FV%C3%A5rd-%20och%20omsorgsn%C3%A4mnd%2F2026%2FSAN%202026-04-16%2F/M%C3%A5nadsuppf%C3%B6ljning%20t%20o%20m%20mars%202026.pdf" target="_blank" rel="noopener">Månadsuppföljning t o m mars 2026 (PDF)</a>
+          (hämtad 2026-12-09). <em>(Exempel på svensk praxis: −13,8 mnkr anges för högre kostnader än budgeterat. Det är ett exempel och ingen regel.)</em>
+        </li>
         <li id="ref-wikipedia">
-          Wikipedia (u.å.) <em>IPO model</em>.
+          Wikipedia (u.å.a) <em>IPO model</em>.
           Tillgänglig: <a href="https://en.wikipedia.org/wiki/IPO_model" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/IPO_model</a>
           (hämtad 2026-12-09). <em>(Förklarar modellen med indata, bearbetning och utdata. Sidan kallar den input-process-output, här kallas den input-output-modell.)</em>
+        </li>
+        <li id="ref-wikipedia-variance">
+          Wikipedia (u.å.b) <em>Variance (accounting)</em>.
+          Tillgänglig: <a href="https://en.wikipedia.org/wiki/Variance_(accounting)" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/Variance_(accounting)</a>
+          (hämtad 2026-12-09). <em>(Definierar fördelaktig och ofördelaktig avvikelse (favorable och adverse variance) för både kostnader och intäkter.)</em>
         </li>
       </ul>
       <p class="not">
@@ -191,7 +223,7 @@
   </main>
 
   <footer>
-    <p class="versionsrad">Kent Lundgren · Version 1.12 · 2026-12-09</p>
+    <p class="versionsrad">Kent Lundgren · Version 1.16 · 2026-12-09</p>
   </footer>
 
   <a class="corner corner-left" href="https://github.com/kentlundgren/Ovrigt/tree/main/Test/sjofart/modell" target="_blank" rel="noopener">{ } GitHub</a>

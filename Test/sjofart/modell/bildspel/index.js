@@ -1,6 +1,10 @@
 /*
  * Bildspel: så hanterar jag data (in, omvandla, ut).
  * UPPDATERING 2026-12-09: kurvan (delat.js) visar budget, utfall och avvikelse tydligare. Version 1.7.
+ * UPPDATERING 2026-12-09: inget ändrat här utom versionen. Version 1.11.
+ * UPPDATERING 2026-12-09: teckenläget Minus = bättre än budget (delat.js). Version 1.10.
+ * UPPDATERING 2026-12-09: samlat mått (delat.js) visas som tabell med månader i kolumner och tre diagram i samma bild. Version 1.9.
+ * UPPDATERING 2026-12-09: kostnader, intäkter, resultat och kostnad per besök; växlingsbart tecken på avvikelsen med källor. Version 1.8.
  * UPPDATERING 2026-12-09: förklaring av BI-system under Diagram 3; lyssnar också på hashchange. Version 1.6.
  * UPPDATERING 2026-12-09: indata i svagt gult, med en rad som förklarar det. Version 1.5.
  * UPPDATERING 2026-12-09: huvudbilder är Diagram 1 och Data ut (Ut); övriga, även Diagram 3, är underbilder; pilar och svep går bara mellan huvudbilderna. Version 1.3.
@@ -100,7 +104,7 @@ function modellbild() {
     el('p', { class: 'lead', text: 'En så kallad input-output-modell av hur jag går tillväga. Rutor med en pil öppnar en berättelse.' }),
     rad,
     el('p', { class: 'not', text: 'Svagt gult markerar indata, som i mina kalkyler.' }),
-    kallrad('Modell: input-output-modell, se Wikipedia (u.å.), IPO model, en.wikipedia.org/wiki/IPO_model.')
+    kallrad('Modell: input-output-modell, se Wikipedia (u.å.a), IPO model, en.wikipedia.org/wiki/IPO_model.')
   ]);
 }
 
@@ -141,14 +145,24 @@ function utbild() {
   return bild('Ut', 'Samma data, olika sätt att visa den', null, [
     el('p', { class: 'lead', text: 'Tabellen passar den som vill läsa av exakta värden, kurvan den som vill se utvecklingen. Ingen form är bättre än den andra: olika utformning passar olika personer.' }),
     knappar,
+    el('div', { id: 'teckenplats' }, [byggTeckenval(ritaUt)]),
     yta,
     el('p', { class: 'not', text: 'I rapporter: min erfarenhet är att många BI-system är bra på att presentera data som tabeller, men att det är svårare att få fram diagram och grafer som passar mottagaren.' }),
-    kallrad('Anlöpen: Sjöfartsverket (2026), Årsredovisning 2025, Tabell 1 s. 34. Procent är mina beräkningar. Inte kvalitetssäkrat: kontrollera mot källan.')
+    el('p', { class: 'kalla' }, [
+      document.createTextNode('Anlöpen: Sjöfartsverket (2026), Årsredovisning 2025, Tabell 1 s. 34. Procent är mina beräkningar. Inte kvalitetssäkrat: kontrollera mot källan. Om tecknet på avvikelsen: se '),
+      lank('Metabase (u.å.)', 'https://www.metabase.com/metrics/budget-variance'),
+      document.createTextNode(', '),
+      lank('Wikipedia (u.å.b)', 'https://en.wikipedia.org/wiki/Variance_(accounting)'),
+      document.createTextNode(' och '),
+      lank('Sala kommun (2026)', 'https://www.sala.se/resources/files/%2F_Nystruktur%2FProtokoll-kallelser%2FPolitisk%20organisation%2FV%C3%A5rd-%20och%20omsorgsn%C3%A4mnd%2F2026%2FSAN%202026-04-16%2F/M%C3%A5nadsuppf%C3%B6ljning%20t%20o%20m%20mars%202026.pdf'),
+      document.createTextNode('. Källförteckning på modellsidan.')
+    ])
   ]);
 }
 
 function ritaUt() {
   const m = MATT[valtMatt];
+  document.getElementById('teckenplats').hidden = m.verklig;
   const yta = document.getElementById('utyta');
   yta.textContent = '';
   yta.appendChild(ritaTabell(m));

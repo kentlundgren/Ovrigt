@@ -1,4 +1,4 @@
-/* Bildspel: så hanterar jag data. Version 1.7, 2026-12-09. */
+/* Bildspel: så hanterar jag data. Version 1.11, 2026-12-09. */
 
 :root {
   --text: #14212e;
@@ -186,7 +186,7 @@ th, td { border: 1px solid var(--kant); padding: 6px 10px; text-align: left; }
 th { background: #eef3f8; }
 td.tal, th.tal { text-align: right; font-variant-numeric: tabular-nums; }
 .over { color: #a12727; font-weight: 600; }
-svg.linje { width: 100%; height: auto; max-height: 36vh; }
+svg.linje { width: 100%; height: auto; max-height: 31vh; }
 .forkl { font-size: .85rem; color: var(--dam); }
 
 /* Diagram 3 och bilderna om de fetmarkerade rutorna */
@@ -363,3 +363,18 @@ svg.linje { width: 100%; height: auto; max-height: 36vh; }
   .styr, .corner, .smulor, .ver, .ankarlank, .ankarmeddelande { display: none; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+
+.valetikett { font-size: .85rem; color: var(--dam); align-self: center; }
+.teckenval button { font-size: .85rem; }
+
+svg.linje.samlad { max-height: 56vh; }
+table.samlad { font-size: clamp(.75rem, 1.7vh, .95rem); }
+table.samlad th, table.samlad td { padding: 2px 6px; }
+table.samlad tr.grupp th { background: var(--bla-ljus); color: var(--bla); }
+table.samlad tbody th[scope="row"] { font-weight: 400; background: #fff; }
+
+/* Teckenvalet: svag grön markering för det läge Kent föredrar, svag röd för spegelbilden. */
+.teckenval button[data-tecken="samre"] { background: #e6f4ea; border-color: #9fd0ae; color: #14212e; }
+.teckenval button[data-tecken="battre"] { background: #fbe9e9; border-color: #e3aaaa; color: #14212e; }
+.teckenval button[data-tecken="samre"][aria-pressed="true"] { background: #c9e8d3; border: 2px solid #2e7d4f; color: #14212e; font-weight: 700; }
+.teckenval button[data-tecken="battre"][aria-pressed="true"] { background: #f5cccc; border: 2px solid #a12727; color: #14212e; font-weight: 700; }

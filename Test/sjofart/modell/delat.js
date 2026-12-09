@@ -1,5 +1,9 @@
 /*
 * Delad kod och data för sidan och bildspelet: samma siffror och texter på båda ställena.
+* UPPDATERING 2026-12-09: formeltexten säger att röd text alltid betyder sämre än budget. Version 1.16.
+* UPPDATERING 2026-12-09: andra teckenläget är nu 'Minus = bättre än budget' (spegelbild av det första, samma betydelse för alla mått). Version 1.15.
+* UPPDATERING 2026-12-09: samlat mått med intäkter, kostnader och resultat i samma bild och tabell. Version 1.14.
+* UPPDATERING 2026-12-09: mått för kostnader, intäkter, resultat och kostnad per besök; växlingsbart tecken på avvikelsen med formeln i klartext. Version 1.13.
 * UPPDATERING 2026-12-09: kurvan med färgförklaring, färgat fält för avvikelsen och avvikelsens värde vid varje månad (budget och utfall). Version 1.12.
 * UPPDATERING 2026-12-09: flyttad ur index.js. Version 1.9.
 */
@@ -302,6 +306,92 @@ const BESOK = [1800, 1900, 2100, 2000, 2200, 2150];
 const KOSTNAD_BUDGET = [500, 500, 500, 520, 520, 520];
 const KOSTNAD_UTFALL = [480, 510, 545, 500, 560, 575];
 
+const INTAKT_BUDGET = [540, 540, 540, 560, 560, 560];
+const INTAKT_UTFALL = [548, 535, 530, 565, 555, 545];
+const MANADER = ['jan', 'feb', 'mar', 'apr', 'maj', 'jun'];
+
+// Tecknet på avvikelsen. Det finns ingen enhetlig standard, så sidan låter läsaren välja mellan två lägen
+// som är varandras spegelbild. I båda betyder tecknet samma sak för alla mått:
+//   'samre':  minus betyder sämre än budget (kostnader: budget minus utfall, intäkter och resultat: utfall minus budget)
+//   'battre': minus betyder bättre än budget (kostnader: utfall minus budget, intäkter och resultat: budget minus utfall)
+let TECKEN = 'samre';
+
+/** Avvikelsens värde för punkt i, med det valda tecknet. */
+function avvikelse(m, i) {
+  const rå = m.serier[1].v[i] - m.serier[0].v[i];
+  const minusArSamre = TECKEN === 'samre';
+  // Högre kostnad är sämre. För intäkter och resultat är lägre sämre.
+  const hogreArSamre = m.typ === 'kostnad';
+  return hogreArSamre === minusArSamre ? -rå : rå;
+}
+
+/** Är utfallet sämre än budget? Högre kostnad är sämre, lägre intäkt och lägre resultat är sämre. */
+function arSamre(m, i) {
+  const rå = m.serier[1].v[i] - m.serier[0].v[i];
+  return m.typ === 'kostnad' ? rå > 0 : rå < 0;
+}
+
+function medTecken(v) {
+  if (v > 0) return '+' + tal(v);
+  if (v < 0) return '−' + tal(-v);
+  return '0';
+}
+
+const RODTEXT = ' Röd text betyder alltid att utfallet är sämre än budget, oavsett om tecknet är plus eller minus.';
+
+/** Formeln i klartext, så att tecknet aldrig är en gissning. */
+function formelText(m) {
+  const samre = TECKEN === 'samre';
+  const slut = samre ? ' Minus betyder sämre än budget, plus bättre.' : ' Minus betyder bättre än budget, plus sämre.';
+  const kost = samre ? 'budget − utfall' : 'utfall − budget';
+  const intakt = samre ? 'utfall − budget' : 'budget − utfall';
+  if (m.paneler) return 'Avvikelse: kostnader ' + kost + ', intäkter och resultat ' + intakt + '.' + slut + RODTEXT;
+  return 'Avvikelse = ' + (m.typ === 'kostnad' ? kost : intakt) + '.' + slut + RODTEXT;
+}
+
+/** Bygger ett mått med budget och utfall. */
+function budgetmatt(d) {
+  const m = {
+    verklig: false,
+    kort: d.kort,
+    etikett: d.etikett,
+    titel: d.titel,
+    typ: d.typ,
+    etiketter: MANADER,
+    serier: [
+      { namn: 'Budget', v: d.budget, farg: '#1a3a5c', streck: true },
+      { namn: 'Utfall', v: d.utfall, farg: '#2f7d4a', streck: false }
+    ]
+  };
+  m.beraknad = {
+    namn: 'Avvikelse',
+    fn: (s, i) => medTecken(avvikelse(m, i)),
+    markera: (s, i) => arSamre(m, i)
+  };
+  m.fot = () => 'Påhittade tal som bara visar formen. ' + d.extra + formelText(m);
+  return m;
+}
+
+function fotText(m) {
+  return typeof m.fot === 'function' ? m.fot() : m.fot;
+}
+
+/** Två knappar för tecknet på avvikelsen. vidAndring anropas när läsaren växlar. */
+function byggTeckenval(vidAndring) {
+  const grupp = el('div', { class: 'val teckenval', role: 'group', 'aria-label': 'Tecken på avvikelsen' });
+  grupp.appendChild(el('span', { class: 'valetikett', text: 'Tecken på avvikelsen:' }));
+  [['samre', 'Minus = sämre än budget'], ['battre', 'Minus = bättre än budget']].forEach(([nyckel, text]) => {
+    const k = el('button', { type: 'button', 'data-tecken': nyckel, 'aria-pressed': String(TECKEN === nyckel), text: text });
+    k.addEventListener('click', () => {
+      TECKEN = nyckel;
+      grupp.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tecken === TECKEN)));
+      vidAndring();
+    });
+    grupp.appendChild(k);
+  });
+  return grupp;
+}
+
 const MATT = {
   anlop: {
     verklig: true,
@@ -320,41 +410,90 @@ const MATT = {
     },
     fot: 'Källa: Sjöfartsverket (2026), Tabell 1, s. 34. Andelen är min beräkning. Siffrorna är inte kvalitetssäkrade: kontrollera mot källan.'
   },
-  kostnad: {
+  samlat: {
     verklig: false,
-    etikett: 'Illustration: budget och utfall (påhittade tal)',
-    titel: 'Illustration med påhittade tal (tkr)',
-    etiketter: ['jan', 'feb', 'mar', 'apr', 'maj', 'jun'],
-    serier: [
-      { namn: 'Budget', v: KOSTNAD_BUDGET, farg: '#1a3a5c', streck: true },
-      { namn: 'Utfall', v: KOSTNAD_UTFALL, farg: '#2f7d4a', streck: false }
-    ],
-    beraknad: {
-      namn: 'Avvikelse',
-      fn: (s, i) => { const a = s[1].v[i] - s[0].v[i]; return (a > 0 ? '+' : '') + a; },
-      markera: (s, i) => s[1].v[i] > s[0].v[i]
-    },
-    fot: 'Påhittade tal som bara visar formen.'
+    typ: 'samlat',
+    etikett: 'Intäkter, kostnader och resultat (påhittade tal)',
+    titel: 'Intäkter, kostnader och resultat, påhittade tal (tkr)',
+    etiketter: MANADER,
+    // Uppslag i stället för kopior, så att siffrorna bara finns på ett ställe.
+    get paneler() { return [MATT.intakt, MATT.kostnad, MATT.resultat]; },
+    fot: () => 'Påhittade tal som bara visar formen. Resultat: intäkter minus kostnader. ' + formelText(MATT.samlat)
   },
-  nyckeltal: {
-    verklig: false,
-    etikett: 'Illustration: kronor per besök (påhittade tal)',
-    titel: 'Illustration med påhittade tal (kr per besök)',
-    etiketter: ['jan', 'feb', 'mar', 'apr', 'maj', 'jun'],
-    serier: [
-      { namn: 'Budget', v: KOSTNAD_BUDGET.map((b, i) => Math.round((b * 1000) / BESOK[i])), farg: '#1a3a5c', streck: true },
-      { namn: 'Utfall', v: KOSTNAD_UTFALL.map((u, i) => Math.round((u * 1000) / BESOK[i])), farg: '#2f7d4a', streck: false }
-    ],
-    beraknad: {
-      namn: 'Avvikelse',
-      fn: (s, i) => { const a = s[1].v[i] - s[0].v[i]; return (a > 0 ? '+' : '') + a; },
-      markera: (s, i) => s[1].v[i] > s[0].v[i]
-    },
-    fot: 'Påhittade tal som bara visar formen. Nyckeltal: kostnad delat med antal besök.'
-  }
+  kostnad: budgetmatt({
+    kort: 'Kostnader',
+    etikett: 'Kostnader (påhittade tal)',
+    titel: 'Kostnader, påhittade tal (tkr)',
+    typ: 'kostnad',
+    budget: KOSTNAD_BUDGET,
+    utfall: KOSTNAD_UTFALL,
+    extra: ''
+  }),
+  intakt: budgetmatt({
+    kort: 'Intäkter',
+    etikett: 'Intäkter (påhittade tal)',
+    titel: 'Intäkter, påhittade tal (tkr)',
+    typ: 'intakt',
+    budget: INTAKT_BUDGET,
+    utfall: INTAKT_UTFALL,
+    extra: ''
+  }),
+  resultat: budgetmatt({
+    kort: 'Resultat',
+    etikett: 'Resultat (påhittade tal)',
+    titel: 'Resultat, påhittade tal (tkr)',
+    typ: 'resultat',
+    budget: INTAKT_BUDGET.map((v, i) => v - KOSTNAD_BUDGET[i]),
+    utfall: INTAKT_UTFALL.map((v, i) => v - KOSTNAD_UTFALL[i]),
+    extra: 'Resultat: intäkter minus kostnader. '
+  }),
+  nyckeltal: budgetmatt({
+    kort: 'Kostnad per besök',
+    etikett: 'Kostnad per besök (påhittade tal)',
+    titel: 'Kostnad per besök, påhittade tal (kr per besök)',
+    typ: 'kostnad',
+    budget: KOSTNAD_BUDGET.map((b, i) => Math.round((b * 1000) / BESOK[i])),
+    utfall: KOSTNAD_UTFALL.map((u, i) => Math.round((u * 1000) / BESOK[i])),
+    extra: 'Nyckeltal: kostnad delat med antal besök. '
+  })
 };
 
+/** Tabell för flera mått samtidigt: månaderna i kolumner, och Budget, Utfall och Avvikelse per mått. */
+function ritaSamladTabell(m) {
+  const tabell = el('table', { class: 'samlad' });
+  tabell.appendChild(el('caption', { text: m.titel }));
+  const huvud = el('tr');
+  huvud.appendChild(el('th', { scope: 'col', text: 'Månad' }));
+  m.etiketter.forEach((e) => huvud.appendChild(el('th', { scope: 'col', class: 'tal', text: e })));
+  tabell.appendChild(el('thead', {}, [huvud]));
+  const kropp = el('tbody');
+  m.paneler.forEach((p) => {
+    kropp.appendChild(el('tr', { class: 'grupp' }, [el('th', { scope: 'colgroup', colspan: String(m.etiketter.length + 1), text: p.kort })]));
+    p.serier.forEach((s) => {
+      const rad = el('tr');
+      rad.appendChild(el('th', { scope: 'row', text: s.namn }));
+      s.v.forEach((v) => rad.appendChild(el('td', { class: 'tal', text: tal(v) })));
+      kropp.appendChild(rad);
+    });
+    const avv = el('tr');
+    avv.appendChild(el('th', { scope: 'row', text: 'Avvikelse' }));
+    m.etiketter.forEach((e, i) => avv.appendChild(el('td', {
+      class: 'tal' + (p.beraknad.markera(p.serier, i) ? ' over' : ''),
+      text: p.beraknad.fn(p.serier, i)
+    })));
+    kropp.appendChild(avv);
+  });
+  tabell.appendChild(kropp);
+  return tabell;
+}
+
 function ritaTabell(m) {
+  const ruta = el('div', { class: 'rull' });
+  if (m.paneler) {
+    ruta.appendChild(ritaSamladTabell(m));
+    ruta.appendChild(el('p', { class: 'forkl', text: fotText(m) }));
+    return ruta;
+  }
   const tabell = el('table');
   tabell.appendChild(el('caption', { text: m.titel }));
   const huvud = el('tr');
@@ -374,16 +513,36 @@ function ritaTabell(m) {
     kropp.appendChild(rad);
   });
   tabell.appendChild(kropp);
-  const ruta = el('div', { class: 'rull' });
   ruta.appendChild(tabell);
-  ruta.appendChild(el('p', { class: 'forkl', text: m.fot }));
+  ruta.appendChild(el('p', { class: 'forkl', text: fotText(m) }));
   return ruta;
 }
 
-function ritaKurva(m) {
-  const ns = 'http://www.w3.org/2000/svg';
-  const B = 640, H = 310, vänster = 64, höger = 16, topp = 46, botten = 40;
-  const harAvvikelse = !m.verklig && m.serier.length === 2;
+/** Färgförklaring överst i diagrammet: vilken linje som är vilken, och vad det färgade fältet betyder. */
+function kurvforklaring(serier, harAvvikelse, vänster) {
+  const fargruta = (xx, farg) => '<rect x="' + xx + '" y="9" width="22" height="12" rx="2" fill="' + farg + '" fill-opacity="0.35"/>';
+  const text = (xx) => '<text x="' + xx + '" y="20" font-size="14" fill="#14212e">';
+  let ut = '';
+  let fx = vänster;
+  serier.forEach((s) => {
+    ut += '<line x1="' + fx + '" x2="' + (fx + 30) + '" y1="15" y2="15" stroke="' + s.farg + '" stroke-width="3"' + (s.streck ? ' stroke-dasharray="7 5"' : '') + '/>' +
+      '<circle cx="' + (fx + 15) + '" cy="15" r="4" fill="' + (s.streck ? '#fff' : s.farg) + '" stroke="' + s.farg + '" stroke-width="2"/>' +
+      text(fx + 38) + s.namn + '</text>';
+    fx += 38 + s.namn.length * 8 + 22;
+  });
+  if (harAvvikelse) {
+    ut += fargruta(fx, '#d9534f') + text(fx + 28) + 'Avvikelse: sämre än budget</text>';
+    fx += 28 + 176 + 14;
+    ut += fargruta(fx, '#5b8fd0') + text(fx + 28) + 'bättre än budget</text>';
+  }
+  return ut;
+}
+
+/**
+ * Ritar ett diagram (linjer, färgat fält för avvikelsen och avvikelsens värden) som SVG-text.
+ * g anger ytan: g.y0 och g.h är panelens överkant och höjd, g.innerTopp och g.innerBotten marginalerna inuti.
+ */
+function kurvpanel(m, g) {
   const alla = m.serier.flatMap((s) => s.v);
   // Runda skalan till jämna tal (1, 2 eller 5 gånger en tiopotens).
   const spann = Math.max.apply(null, alla) - Math.min.apply(null, alla);
@@ -392,75 +551,90 @@ function ritaKurva(m) {
   const min = Math.floor((Math.min.apply(null, alla) - steg * 0.3) / steg) * steg;
   const max = Math.ceil((Math.max.apply(null, alla) + steg * 0.3) / steg) * steg;
   const n = m.etiketter.length;
-  const x = (i) => vänster + (i * (B - vänster - höger)) / (n - 1);
-  const y = (val) => H - botten - ((val - min) * (H - topp - botten)) / (max - min);
+  // Första och sista punkten ligger lite inåt, så att avvikelsens värde inte hamnar över skalsiffrorna.
+  const x = (i) => g.vänster + 20 + (i * (g.B - g.vänster - g.höger - 40)) / (n - 1);
+  const yTopp = g.y0 + g.innerTopp;
+  const yBotten = g.y0 + g.h - g.innerBotten;
+  const y = (val) => yBotten - ((val - min) * (yBotten - yTopp)) / (max - min);
+  const harAvvikelse = !m.verklig && m.serier.length === 2;
   const linje = (s) =>
     '<polyline fill="none" stroke="' + s.farg + '" stroke-width="3"' + (s.streck ? ' stroke-dasharray="7 5"' : '') +
     ' points="' + s.v.map((d, i) => x(i) + ',' + y(d)).join(' ') + '"/>' +
     s.v.map((d, i) => '<circle cx="' + x(i) + '" cy="' + y(d) + '" r="4" fill="' + (s.streck ? '#fff' : s.farg) +
       '" stroke="' + s.farg + '" stroke-width="2"/>').join('');
-  // Färgförklaring överst i diagrammet: vilken linje som är vilken, och vad det färgade fältet betyder.
-  const fargruta = (xx, farg, op) => '<rect x="' + xx + '" y="9" width="22" height="12" rx="2" fill="' + farg + '" fill-opacity="' + op + '"/>';
-  const prick = (xx, yy) => '<text x="' + xx + '" y="' + yy + '" font-size="14" fill="#14212e">';
-  let forklaringsrad = '';
-  let fx = vänster;
-  m.serier.forEach((s) => {
-    forklaringsrad += '<line x1="' + fx + '" x2="' + (fx + 30) + '" y1="15" y2="15" stroke="' + s.farg + '" stroke-width="3"' + (s.streck ? ' stroke-dasharray="7 5"' : '') + '/>' +
-      '<circle cx="' + (fx + 15) + '" cy="15" r="4" fill="' + (s.streck ? '#fff' : s.farg) + '" stroke="' + s.farg + '" stroke-width="2"/>' +
-      prick(fx + 38, 20) + s.namn + '</text>';
-    fx += 38 + s.namn.length * 8 + 22;
-  });
-  if (harAvvikelse) {
-    forklaringsrad += fargruta(fx, '#d9534f', 0.35) + prick(fx + 28, 20) + 'Avvikelse: över budget</text>';
-    fx += 28 + 152 + 14;
-    forklaringsrad += fargruta(fx, '#5b8fd0', 0.35) + prick(fx + 28, 20) + 'under budget</text>';
-  }
-  // Färgat fält mellan budget och utfall, och avvikelsens värde vid varje punkt.
   let fält = '';
   let avvikelser = '';
   if (harAvvikelse) {
     const b = m.serier[0].v;
     const u = m.serier[1].v;
+    const samre = (d) => (m.typ === 'kostnad' ? d > 0 : d < 0);
     const fyll = (pts, over) => '<polygon points="' + pts.map((p) => p[0] + ',' + p[1]).join(' ') + '" fill="' + (over ? '#d9534f' : '#5b8fd0') + '" fill-opacity="0.3"/>';
     for (let i = 0; i < n - 1; i++) {
       const d0 = u[i] - b[i];
       const d1 = u[i + 1] - b[i + 1];
       if (d0 * d1 >= 0) {
-        fält += fyll([[x(i), y(b[i])], [x(i + 1), y(b[i + 1])], [x(i + 1), y(u[i + 1])], [x(i), y(u[i])]], d0 + d1 > 0);
+        fält += fyll([[x(i), y(b[i])], [x(i + 1), y(b[i + 1])], [x(i + 1), y(u[i + 1])], [x(i), y(u[i])]], samre(d0 + d1));
       } else {
         const t = d0 / (d0 - d1);
         const xc = x(i) + t * (x(i + 1) - x(i));
         const yc = y(b[i] + t * (b[i + 1] - b[i]));
-        fält += fyll([[x(i), y(b[i])], [xc, yc], [x(i), y(u[i])]], d0 > 0);
-        fält += fyll([[xc, yc], [x(i + 1), y(b[i + 1])], [x(i + 1), y(u[i + 1])]], d1 > 0);
+        fält += fyll([[x(i), y(b[i])], [xc, yc], [x(i), y(u[i])]], samre(d0));
+        fält += fyll([[xc, yc], [x(i + 1), y(b[i + 1])], [x(i + 1), y(u[i + 1])]], samre(d1));
       }
     }
     m.etiketter.forEach((e, i) => {
       const ya = y(b[i]);
       const yb = y(u[i]);
-      const lucka = Math.abs(ya - yb);
-      const ty = lucka >= 24 ? (ya + yb) / 2 + 5 : Math.min(ya, yb) - 12;
+      const ty = Math.abs(ya - yb) >= 24 ? (ya + yb) / 2 + 5 : Math.min(ya, yb) - 12;
       avvikelser += '<text x="' + x(i) + '" y="' + ty + '" text-anchor="middle" font-size="14" font-weight="700" fill="' +
         (m.beraknad.markera(m.serier, i) ? '#a12727' : '#1a3a5c') +
         '" stroke="#fff" stroke-width="4" paint-order="stroke">' + m.beraknad.fn(m.serier, i) + '</text>';
     });
   }
-  const etiketter = m.etiketter.map((e, i) =>
-    '<text x="' + x(i) + '" y="' + (H - 16) + '" text-anchor="middle" font-size="14" fill="#52606d">' + e + '</text>').join('');
-  const skala = [min, (min + max) / 2, max].map((s) =>
-    '<text x="' + (vänster - 6) + '" y="' + (y(s) + 4) + '" text-anchor="end" font-size="13" fill="#52606d">' + tal(s) + '</text>' +
-    '<line x1="' + vänster + '" x2="' + (B - höger) + '" y1="' + y(s) + '" y2="' + y(s) + '" stroke="#e1e7ee"/>').join('');
+  const skala = [min, (min + max) / 2, max].map((v) =>
+    '<text x="' + (g.vänster - 6) + '" y="' + (y(v) + 4) + '" text-anchor="end" font-size="13" fill="#52606d">' + tal(v) + '</text>' +
+    '<line x1="' + g.vänster + '" x2="' + (g.B - g.höger) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="#e1e7ee"/>').join('');
+  const rubrik = g.rubrik
+    ? '<text x="' + g.vänster + '" y="' + (g.y0 + 14) + '" font-size="15" font-weight="700" fill="#1a3a5c">' + g.rubrik + '</text>'
+    : '';
+  const etiketter = g.xetiketter
+    ? m.etiketter.map((e, i) => '<text x="' + x(i) + '" y="' + (yBotten + 24) + '" text-anchor="middle" font-size="14" fill="#52606d">' + e + '</text>').join('')
+    : '';
+  return rubrik + skala + fält + m.serier.map(linje).join('') + avvikelser + etiketter;
+}
+
+function ritaKurva(m) {
+  const ns = 'http://www.w3.org/2000/svg';
+  const B = 640, vänster = 64, höger = 16;
   const svg = document.createElementNS(ns, 'svg');
-  svg.setAttribute('viewBox', '0 0 ' + B + ' ' + H);
-  svg.setAttribute('class', 'linje');
+  svg.setAttribute('class', 'linje' + (m.paneler ? ' samlad' : ''));
   svg.setAttribute('role', 'img');
   svg.setAttribute('aria-label', 'Linjediagram: ' + m.titel + '.');
-  svg.innerHTML = forklaringsrad + skala + fält + m.serier.map(linje).join('') + avvikelser + etiketter;
-  let forklaring = m.serier.map((s) => (s.streck ? 'Streckad linje och ihålig punkt: ' : 'Heldragen linje och fylld punkt: ') + s.namn.toLowerCase()).join('. ');
-  if (harAvvikelse) forklaring += '. Färgat fält och tal i diagrammet: avvikelsen, utfall minus budget (rött när utfallet ligger över budget)';
+  let H;
+  let serierForKlaring = m.serier;
+  let harAvvikelse = !m.verklig && !!m.serier && m.serier.length === 2;
+  if (m.paneler) {
+    // Flera mått i samma bild: en färgförklaring överst och ett diagram per mått, med gemensam månadsaxel.
+    const P = 122;
+    H = 32 + P * m.paneler.length + 8;
+    serierForKlaring = m.paneler[0].serier;
+    harAvvikelse = true;
+    svg.innerHTML = kurvforklaring(serierForKlaring, true, vänster) + m.paneler.map((p, k) => kurvpanel(p, {
+      B: B, vänster: vänster, höger: höger, y0: 32 + k * P, h: P, innerTopp: 24, innerBotten: k === m.paneler.length - 1 ? 30 : 10,
+      rubrik: p.kort, xetiketter: k === m.paneler.length - 1
+    })).join('');
+  } else {
+    H = 310;
+    svg.innerHTML = kurvforklaring(m.serier, harAvvikelse, vänster) + kurvpanel(m, {
+      B: B, vänster: vänster, höger: höger, y0: 0, h: H, innerTopp: 46, innerBotten: 40, rubrik: '', xetiketter: true
+    });
+  }
+  svg.setAttribute('viewBox', '0 0 ' + B + ' ' + H);
+  let forklaring = serierForKlaring.map((s) => (s.streck ? 'Streckad linje och ihålig punkt: ' : 'Heldragen linje och fylld punkt: ') + s.namn.toLowerCase()).join('. ');
+  if (harAvvikelse) forklaring += '. Färgat fält och tal i diagrammet: avvikelsen, röd när utfallet är sämre än budget och blå när det är bättre';
   const ruta = el('div');
   ruta.appendChild(svg);
-  ruta.appendChild(el('p', { class: 'forkl', text: forklaring + '. ' + m.fot }));
+  ruta.appendChild(el('p', { class: 'forkl', text: forklaring + '. ' + (harAvvikelse ? formelText(m) : fotText(m)) }));
   return ruta;
 }
 

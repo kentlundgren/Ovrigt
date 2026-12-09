@@ -1,5 +1,9 @@
 /*
  * Så hanterar jag data: in, omvandla, ut.
+ * UPPDATERING 2026-12-09: inget ändrat här utom versionen. Version 1.16.
+ * UPPDATERING 2026-12-09: inget ändrat här utom versionen (teckenläget finns i delat.js). Version 1.15.
+ * UPPDATERING 2026-12-09: det samlade måttet kommer ur delat.js (inget ändrat här utom versionen). Version 1.14.
+ * UPPDATERING 2026-12-09: växlingsknappar för tecknet på avvikelsen i Diagram 2. Version 1.13.
  * UPPDATERING 2026-12-09: BI-texten under Diagram 3 hämtas ur delat.js. Version 1.11.
  * UPPDATERING 2026-12-09: Input-zonen får klassen in (svagt gul). Version 1.10.
  * UPPDATERING 2026-12-09: data, hjälpfunktioner och ritning av tabell och kurva flyttade till delat.js, som bildspelet också använder. Version 1.9.
@@ -108,6 +112,7 @@ let presentation = 'bada';
 
 function ritaPresentation() {
   const m = MATT[document.getElementById('matt').value];
+  document.getElementById('teckenplats').hidden = m.verklig;
   const yta = document.getElementById('presentation');
   yta.textContent = '';
   if (presentation === 'bada') {
@@ -233,6 +238,8 @@ ritaPresentation();
 ritaMappning();
 ritaKedjor();
 document.getElementById('biText').textContent = BI_TEXT;
+document.getElementById('teckenplats').appendChild(byggTeckenval(ritaPresentation));
+ritaPresentation();
 startaForklaringar();
 startaModal();
 startaAnkare();

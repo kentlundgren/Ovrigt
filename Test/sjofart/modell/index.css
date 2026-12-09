@@ -1,4 +1,4 @@
-/* Så hanterar jag data: in, omvandla, ut. Version 1.8, 2026-12-09. */
+/* Så hanterar jag data: in, omvandla, ut. Version 1.9, 2026-12-09. */
 
 :root {
   --text: #14212e;
@@ -386,3 +386,18 @@ footer { margin-top: 30px; text-align: center; }
 .chiptext { font-weight: 400; }
 .chip .term { font-weight: 700; text-align: left; }
 .chip .term::after { font-weight: 400; text-align: left; }
+
+.valetikett { font-size: .85rem; color: var(--dam); align-self: center; }
+.teckenval button { font-size: .85rem; }
+
+svg.linje.samlad { max-height: 520px; }
+table.samlad { font-size: .85rem; }
+table.samlad th, table.samlad td { padding: 3px 6px; }
+table.samlad tr.grupp th { background: var(--bla-ljus); color: var(--bla); }
+table.samlad tbody th[scope="row"] { font-weight: 400; background: #fff; }
+
+/* Teckenvalet: svag grön markering för det läge Kent föredrar, svag röd för spegelbilden. */
+.teckenval button[data-tecken="samre"] { background: #e6f4ea; border-color: #9fd0ae; color: #14212e; }
+.teckenval button[data-tecken="battre"] { background: #fbe9e9; border-color: #e3aaaa; color: #14212e; }
+.teckenval button[data-tecken="samre"][aria-pressed="true"] { background: #c9e8d3; border: 2px solid #2e7d4f; color: #14212e; font-weight: 700; }
+.teckenval button[data-tecken="battre"][aria-pressed="true"] { background: #f5cccc; border: 2px solid #a12727; color: #14212e; font-weight: 700; }
